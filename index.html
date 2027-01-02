@@ -177,12 +177,294 @@ body{background:var(--night)}
 .dealer-pick img{width:28px;height:28px;border-radius:50%;background:#3b2632;object-fit:cover}.dealer-pick img:not([src]){display:none}.dealer-pick button[aria-pressed=true]{background:var(--oxblood);color:var(--ivory)}
 @media(max-width:700px),(max-height:560px){.dealer-hud small{display:none}.dealer-pick button{padding:2px;min-height:0}.dealer-pick button span{display:none}.dealer-pick img{width:26px;height:26px}}
 .virtual-notice{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 12px;background:#efe3c5;color:#3d241b;border-bottom:1px solid #c6a34b;font-size:12px;line-height:1.3;text-align:center;z-index:6}.virtual-notice strong{white-space:nowrap;font-weight:800}.virtual-notice span{font-weight:500}@media(max-width:700px){.virtual-notice{flex-wrap:wrap;gap:1px;padding:4px 8px;font-size:10px}.virtual-notice strong{width:100%}}@media(orientation:landscape) and (max-height:560px){.virtual-notice{flex-wrap:nowrap;gap:6px;padding:3px 8px;font-size:9px}.virtual-notice strong{width:auto}}
+
+[hidden] { display: none !important; }
+
+/* The menu and lobby share the original lobby preview's velvet and brass palette. */
+.salon, .salon-dialog {
+  --salon-gold: #e4be78;
+  --salon-edge: #9d7445;
+  --salon-ink: #f7ead1;
+  --salon-muted: #d3bfb0;
+  color: var(--salon-ink);
+}
+.salon {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: auto;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 43px, #08040830 48px, transparent 57px),
+    radial-gradient(ellipse at 50% 0%, #6b302e, #32121c 48%, #140c11 86%);
+}
+.salon button, .salon-dialog button, .salon-dialog select {
+  border: 1px solid var(--salon-edge);
+  border-radius: 3px;
+  background: #28161d;
+  color: var(--salon-ink);
+}
+.salon button:hover, .salon-dialog button:hover, .salon-dialog select:hover {
+  background: #48252b;
+  border-color: var(--salon-gold);
+}
+.salon-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: calc(12px + env(safe-area-inset-top)) clamp(14px, 4vw, 48px) 12px;
+  border-bottom: 1px solid #cfa56960;
+  background: #160b10b8;
+}
+.salon-brand {
+  margin-right: auto;
+  font: 16px Georgia, serif;
+  color: var(--salon-gold);
+}
+.salon-brand span { margin-left: .35em; }
+.salon .salon-link { padding: 8px 11px; }
+.salon-wallet {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border: 1px solid #a67d4b;
+  border-radius: 3px;
+  color: var(--salon-gold);
+  font-size: 12px;
+}
+.salon-wallet strong { color: var(--salon-ink); font-size: 17px; font-variant-numeric: tabular-nums; }
+.salon-menu { display: grid; flex: 1; place-items: center; padding: 24px 16px; }
+.salon-frame {
+  width: min(100%, 660px);
+  padding: clamp(29px, 6vw, 62px) 16px;
+  text-align: center;
+  border: 4px double var(--salon-edge);
+  border-radius: 46% 46% 3px 3px / 20% 20% 3px 3px;
+  background: radial-gradient(ellipse at 50% 8%, #64302a66, transparent 70%), #210f17e8;
+  box-shadow: inset 0 0 0 6px #1a0d11, 0 22px 60px #0006;
+}
+.salon h1, .salon-dialog h2 {
+  margin: 10px 0 24px;
+  color: var(--salon-ink);
+  font: normal clamp(38px, 8vw, 74px)/1.06 Georgia, serif;
+  text-shadow: 0 3px 20px #000;
+}
+.salon-ornament { color: var(--salon-gold); font: 24px Georgia, serif; letter-spacing: .22em; }
+.salon-ornament b { font-size: 1.25em; }
+.salon-menu-links { display: grid; gap: 9px; width: min(100%, 260px); margin: 0 auto; }
+.salon-menu-links button, .salon-dialog button { padding: 10px 15px; min-height: 43px; }
+.salon .salon-primary, .salon-dialog .salon-primary {
+  border-color: #f0ca82;
+  background: linear-gradient(135deg, #f4dba2, #bd8c4a);
+  color: #26130f;
+  font-weight: 700;
+}
+.salon .salon-primary:hover, .salon-dialog .salon-primary:hover { background: #f5d9a2; }
+.salon-lobby { width: min(100%, 1120px); flex: 1; margin: 0 auto; padding: 20px clamp(12px, 3vw, 32px) 32px; }
+.salon-heading { text-align: center; padding: 17px 0 9px; }
+.salon-heading h1 { font-size: clamp(34px, 7vw, 65px); }
+.salon-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--salon-gold);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .19em;
+}
+.salon-rule::before, .salon-rule::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #ac8252); }
+.salon-rule::after { transform: rotate(180deg); }
+.salon-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.salon .salon-card {
+  display: grid;
+  width: 100%;
+  padding: 6px;
+  background: linear-gradient(145deg, #442422, #1a0e14);
+  box-shadow: 0 10px 24px #0006;
+}
+.salon .salon-card:hover { border-color: #f5d79a; background: linear-gradient(145deg, #552b29, #27121c); }
+.salon-card-inner {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #a5814c65;
+}
+.salon-card strong { font: 25px Georgia, serif; }
+.salon-card small { line-height: 1.35; color: var(--salon-muted); }
+.salon-enter {
+  margin-top: 7px;
+  padding: 9px 0 3px;
+  border-top: 1px solid #a5814c65;
+  color: var(--salon-gold);
+  font-weight: 600;
+  font-size: 12px;
+}
+.salon-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 124px;
+  background: radial-gradient(ellipse, #915c3b40, transparent 73%);
+  pointer-events: none;
+}
+.salon-cards { transform: rotate(-10deg); }
+.salon-cards b {
+  display: grid;
+  place-items: center;
+  width: clamp(39px, 6vw, 57px);
+  height: clamp(55px, 8vw, 79px);
+  border: 3px double #947849;
+  border-radius: 5px;
+  background: #f3e7c8;
+  color: #332121;
+  font: bold clamp(19px, 3vw, 28px) Georgia, serif;
+  box-shadow: 3px 5px 9px #0007;
+}
+.salon-cards b + b { color: #942a34; transform: rotate(21deg) translate(-6px, 6px); }
+.salon-wheel::before {
+  content: '';
+  width: 94px;
+  aspect-ratio: 1;
+  border: 7px double #d7ad70;
+  border-radius: 50%;
+  background: radial-gradient(circle, #c4975b 0 24%, #513219 25% 31%, transparent 32%),
+    repeating-conic-gradient(#9a2930 0deg 15deg, #211a19 15deg 30deg);
+  box-shadow: 0 8px 14px #0008;
+}
+.salon-dice { color: #f3dfb6; text-shadow: 2px 4px 4px #000; font: clamp(31px, 6vw, 58px)/1 Georgia, serif; }
+.salon-dice b:first-child { transform: rotate(-18deg); }
+.salon-dice b:nth-child(2) { transform: translateY(-10px) rotate(12deg); }
+.salon-dice b:last-child { transform: rotate(18deg); }
+.salon-footer { padding: 10px 12px max(14px, env(safe-area-inset-bottom)); text-align: center; font-size: 12px; color: var(--salon-muted); }
+.salon-dialog {
+  width: min(520px, calc(100% - 28px));
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+  border: 4px double var(--salon-edge);
+  background: #25141b;
+  box-shadow: 0 18px 60px #0009;
+}
+.salon-dialog::backdrop { background: #090508bb; }
+.salon-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.salon-dialog h2 { font-size: clamp(26px, 6vw, 37px); margin: 0; }
+.salon-dialog h3 { margin: 15px 0 5px; color: var(--salon-gold); font-size: 16px; }
+.salon-dialog p, .salon-dialog li { font-size: 14px; line-height: 1.5; }
+.salon-dialog p { margin: 0 0 13px; }
+.salon-dialog .salon-note { color: var(--salon-muted); }
+.salon-dialog .salon-close { padding: 6px 10px; }
+.salon-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #a5814c55;
+}
+.salon-field select { padding: 8px; }
+.salon-field input { width: 22px; height: 22px; accent-color: var(--salon-gold); }
+.salon-steps { padding-left: 22px; }
+.salon-steps li { margin-bottom: 6px; }
+.salon-dialog .salon-danger { background: #542330; border-color: #c0817b; }
+.salon-dialog-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+.salon-table-back { padding: 5px 9px; min-height: 36px; font-size: 12px; }
+@media (max-width: 720px) {
+  .salon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .salon-art { height: 85px; }
+  .salon-wheel::before { width: 65px; }
+  .salon-card strong { font-size: 21px; }
+  .salon-heading { padding-top: 4px; }
+}
+@media (max-width: 440px) {
+  .salon-wallet { gap: 5px; padding: 5px 7px; }
+  .salon-bar { column-gap: 7px; }
+  .salon-bar:has(#salonBack:not([hidden])) .salon-brand span { display: none; }
+  .salon-table-back { padding: 4px 6px; }
+  .top:has(.salon-table-back) .brand small { display: none; }
+}
+@media (max-width: 365px) {
+  .top:has(.salon-table-back) .brand .mark { display: none; }
+}
+
+body:not([data-screen="table"]) > :is(.top, .virtual-notice, .nav, .layout, .dock, .footer) { display: none; }
 </style>
 </head>
-<body>
+<body data-screen="menu">
+  <main id="salon" class="salon">
+    <header class="salon-bar">
+      <button id="salonBack" class="salon-link" type="button" hidden data-copy="menu">Main menu</button>
+      <span class="salon-brand">♣ <span>The Velvet Room</span></span>
+      <span id="salonWallet" class="salon-wallet" hidden><span data-copy="chips">Virtual chips</span><strong id="salonBalance"></strong></span>
+    </header>
+    <section id="salonMenu" class="salon-menu" aria-labelledby="menuTitle">
+      <div class="salon-frame">
+        <span class="salon-ornament" aria-hidden="true">♠ <b>♣</b> ♦</span>
+        <h1 id="menuTitle" tabindex="-1">The Velvet Room</h1>
+        <div class="salon-menu-links">
+          <button id="salonPlay" type="button" class="salon-primary" data-copy="play">Play</button>
+          <button type="button" data-panel="settings" data-copy="settings">Settings</button>
+          <button type="button" data-panel="tutorial" data-copy="tutorial">Tutorial</button>
+          <button type="button" data-panel="help" data-copy="help">Help</button>
+        </div>
+      </div>
+    </section>
+    <section id="salonLobby" class="salon-lobby" aria-labelledby="lobbyTitle" hidden>
+      <div class="salon-heading">
+        <div class="salon-ornament" aria-hidden="true">— ♣ —</div>
+        <h1 id="lobbyTitle" tabindex="-1" data-copy="choose">Choose your table</h1>
+      </div>
+      <div class="salon-rule" data-copy="floor">The gaming floor</div>
+      <div class="salon-grid" id="salonTables"></div>
+    </section>
+    <footer class="salon-footer" data-copy="virtual">Free virtual chips · Progress saved on this browser</footer>
+  </main>
+  <dialog id="salonDialog" class="salon-dialog" aria-labelledby="salonDialogTitle">
+    <header>
+      <h2 id="salonDialogTitle"></h2>
+      <form method="dialog"><button type="submit" class="salon-close" aria-label="Close" data-label="close">✕</button></form>
+    </header>
+    <section data-pane="settings" hidden>
+      <label class="salon-field"><span data-copy="language">Language</span>
+        <select id="salonLanguage">
+          <option value="en" lang="en">English</option>
+          <option value="ms" lang="ms">Bahasa Melayu</option>
+          <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+          <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+        </select>
+      </label>
+      <label class="salon-field"><span data-copy="sound">Sound effects</span><input type="checkbox" id="salonSound"></label>
+      <label class="salon-field"><span data-copy="graphics">Graphics</span>
+        <select id="salonGraphics">
+          <option value="standard" data-copy="standard">Standard</option>
+          <option value="performance" data-copy="performance">Performance</option>
+        </select>
+      </label>
+      <p class="salon-note" data-copy="graphicsNote">Performance mode lowers the 3D resolution and turns off shadows.</p>
+    </section>
+    <section data-pane="tutorial" hidden>
+      <label class="salon-field"><span data-copy="table">Table</span><select id="salonTutorialGame"></select></label>
+      <ol id="salonSteps" class="salon-steps"></ol>
+      <p class="salon-note" data-copy="tip">For the full rules and payouts, open Rules &amp; chip returns at the table.</p>
+      <button type="button" id="salonPractice" class="salon-primary" data-copy="enter">Enter table</button>
+    </section>
+    <section data-pane="help" hidden>
+      <div id="salonHelp"></div>
+      <button type="button" id="salonResetOpen" class="salon-danger" data-copy="reset">Reset progress</button>
+    </section>
+    <section data-pane="reset" hidden>
+      <p data-copy="resetWarning">This clears your saved bets, hands, and history and restores 10,000 virtual chips on this browser.</p>
+      <div class="salon-dialog-actions">
+        <button type="button" id="salonResetCancel" data-copy="cancel">Cancel</button>
+        <button type="button" id="salonReset" class="salon-danger" data-copy="reset">Reset progress</button>
+      </div>
+    </section>
+  </dialog>
 <header class="top">
  <div class="brand"><div class="mark">♣</div><div><strong>VELVET <em>ROOM</em></strong><small>VIRTUAL CASINO-STYLE GAME</small></div></div>
- <div class="topright"><button id="walletButton" class="wallet" aria-label="Open virtual wallet and statistics"><span class="wallet-chip">◉</span><span><small>VIRTUAL BALANCE</small><strong id="wallet">10,000</strong></span></button><button id="statsBtn" class="iconbtn" title="Wallet and statistics" aria-label="Wallet and statistics">▥</button><button id="mute" class="iconbtn" title="Mute audio" aria-label="Mute audio">♪</button><button id="full" class="iconbtn" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button></div>
+ <div class="topright"><button id="salonFromTable" type="button" class="salon-table-back" data-copy="lobby">Lobby</button><button id="walletButton" class="wallet" aria-label="Open virtual wallet and statistics"><span class="wallet-chip">◉</span><span><small>VIRTUAL BALANCE</small><strong id="wallet">10,000</strong></span></button><button id="statsBtn" class="iconbtn" title="Wallet and statistics" aria-label="Wallet and statistics">▥</button><button id="mute" class="iconbtn" title="Mute audio" aria-label="Mute audio">♪</button><button id="full" class="iconbtn" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button></div>
 </header>
 <aside class="virtual-notice" role="note"><strong>Play-money simulation only</strong><span>Free virtual chips · No purchases, deposits, withdrawals or real-world prizes. Chips have no cash value.</span></aside>
 <nav class="nav" id="nav" aria-label="Choose a table">
@@ -196,7 +478,7 @@ body{background:var(--night)}
   <div class="scene" id="scene">
    <canvas id="view" aria-label="Interactive 3D casino table"></canvas>
    <div class="scene-vignette"></div>
-   <div class="scenehud"><div class="status" id="phase">Bets open</div><h1 id="sceneTitle">Blackjack</h1><p id="sceneInfo">Six-deck shoe · Dealer stands on soft 17</p></div>
+   <div class="scenehud"><div class="status" id="phase">Bets open</div><h1 id="sceneTitle" tabindex="-1">Blackjack</h1><p id="sceneInfo">Six-deck shoe · Dealer stands on soft 17</p></div>
    <div class="dealer-hud"><div><strong id="dealerName">Rogue</strong><small>Your dealer</small></div><div class="dealer-pick" role="group" aria-label="Choose your dealer"><button type="button" data-dealer="female" aria-pressed="true" aria-label="Female dealer, Rogue"><img alt="" id="face-female" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCI+PHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iNDAiIGZpbGw9IiM1MzcyMzkiLz48dGV4dCB4PSI0MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSI0OCIgZmlsbD0iI2Y5ZWRjOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UjwvdGV4dD48L3N2Zz4="><span>Rogue</span></button><button type="button" data-dealer="male" aria-pressed="false" aria-label="Male dealer, Gambit"><img alt="" id="face-male" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCI+PHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiByeD0iNDAiIGZpbGw9IiM3ODNiNzIiLz48dGV4dCB4PSI0MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSI0OCIgZmlsbD0iI2Y5ZWRjOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RzwvdGV4dD48L3N2Zz4="><span>Gambit</span></button></div></div>
    <div class="dealer-caption" id="dealerCaption">Welcome to the table.</div>
    <div class="scene-bottom"><div class="camera" id="camera" aria-label="Camera views"><button data-cam="overview" class="active">TABLE</button><button data-cam="close">CLOSE</button><button data-cam="focus">FOCUS</button><button data-cam="dealer" title="Close-up of your dealer">DEALER</button></div><div class="orbit-note">Drag to orbit · pinch to zoom</div></div>
@@ -504,7 +786,7 @@ class TableScene {
  constructor(THREE,OrbitControls,canvas,betTap){
   this.T=THREE;this.canvas=canvas;this.betTap=betTap;this.mode='bj';this.texCache=new Map();this.cardMats=new Map();this.tweens=[];this.last=performance.now();this.active=true;this.visible=true;
   this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
-  this.mobile=matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>0;this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,this.mobile?1.25:1.65));this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.35;this.renderer.outputColorSpace=THREE.SRGBColorSpace;
+  this.mobile=matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>0;this.applyGraphics();this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.35;this.renderer.outputColorSpace=THREE.SRGBColorSpace;
   this.scene=new THREE.Scene();this.scene.background=new THREE.Color('#1b101d');this.scene.fog=new THREE.Fog('#1b101d',21,46);
   this.cam=new THREE.PerspectiveCamera(42,1,.1,70);
   this.orbit=new OrbitControls(this.cam,canvas);this.orbit.enableDamping=true;this.orbit.dampingFactor=.085;this.orbit.minDistance=5;this.orbit.maxDistance=24;this.orbit.maxPolarAngle=Math.PI*.465;this.orbit.minPolarAngle=.18;this.orbit.enablePan=true;this.orbit.target.set(0,0,0);this.orbit.addEventListener('start',()=>this.camGoal=null);
@@ -629,8 +911,20 @@ class TableScene {
  else if(preset==='dealer'){target=[0,1.26,-4.20];pos=[0,2.35,aspect<1.2?3.6:2.3]}
  else {target=game==='roulette'?[-3.18,.55,.05]:game==='sic'?[0,.7,-.7]:[0,.22,-.1];pos=game==='roulette'?[-3.18,7.0,6.4]:game==='sic'?[0,5.6,5.8]:[0,6.5,8.2]}
  this.camGoal={pos:new T.Vector3(...pos),target:new T.Vector3(...target)};if(immediate){this.cam.position.copy(this.camGoal.pos);this.orbit.target.copy(this.camGoal.target);this.orbit.update();this.camGoal=null}}
+ applyGraphics() {
+  const standard = salonPreferences.graphics === 'standard';
+  const limit = standard ? (this.mobile ? 1.25 : 1.65) : 1;
+  this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, limit));
+  this.renderer.shadowMap.enabled = standard;
+  if (this.scene) {
+    this.scene.traverse(object => {
+      for (const material of [].concat(object.material || [])) material.needsUpdate = true;
+    });
+    this.resize();
+  }
+ }
  resize(){let p=this.canvas.parentElement,r=p.getBoundingClientRect();if(!r.width||!r.height)return;this.renderer.setSize(r.width,r.height,false);let old=this.cam.aspect;this.cam.aspect=r.width/r.height;this.cam.updateProjectionMatrix();if(this.preset&&Math.abs(old-this.cam.aspect)>.23)this.camera(this.preset,true)}
- animate(now){requestAnimationFrame(this.animate);if(!this.active||document.hidden)return;let dt=Math.min(.06,(now-this.last)/1000||.016);this.last=now;if(this.camGoal){let f=1-Math.exp(-8*dt);this.cam.position.lerp(this.camGoal.pos,f);this.orbit.target.lerp(this.camGoal.target,f);if(this.cam.position.distanceTo(this.camGoal.pos)<.025)this.camGoal=null}this.orbit.update();
+ animate(now){requestAnimationFrame(this.animate);if(!this.active||document.hidden||document.body.dataset.screen!=='table')return;let dt=Math.min(.06,(now-this.last)/1000||.016);this.last=now;if(this.camGoal){let f=1-Math.exp(-8*dt);this.cam.position.lerp(this.camGoal.pos,f);this.orbit.target.lerp(this.camGoal.target,f);if(this.cam.position.distanceTo(this.camGoal.pos)<.025)this.camGoal=null}this.orbit.update();
   this.dealerRig?.update(now,dt);if(this.diceDome){let t=this.dealerRig?.task,active=t?.kind==='dice',p=active?Math.max(0,Math.min(1,(now-t.at)/(t.d*1000))):0,f=active?Math.sin(Math.PI*p)**2:0;this.diceDome.position.y=.11*f*(1+Math.sin(p*42));this.diceDome.rotation.z=.018*f*Math.sin(p*38);this.diceDome.rotation.x=.014*f*Math.cos(p*32)}
   for(let t of this.tweens){t.t+=dt/t.d;let p=Math.min(1,t.t),s=1-Math.pow(1-p,3);t.m.position.lerpVectors(t.start,t.end,s);t.m.position.y+=Math.sin(Math.PI*p)*.58;t.m.rotation.z=t.from+(t.to-t.from)*s}this.tweens=this.tweens.filter(t=>t.t<1);
   if(this.spin&&this.wheel){let s=this.spin;s.t+=dt;let p=Math.max(0,Math.min(1,s.t/s.d));this.wheel.rotation.y=s.angle+(1-Math.pow(1-p,2.1))*Math.PI*2*1.8;let theta=s.target+Math.PI*2*6*Math.pow(1-p,2.55),drop=Math.min(1,Math.max(0,(p-.52)/.48)),rad=2.13-(2.13-1.47)*drop;this.ball.position.set(Math.cos(theta)*rad,.17+(Math.sin(drop*Math.PI*5)*.10)*(1-drop),Math.sin(theta)*rad);if(p>=1){this.showWinner(s.n);this.spin=null}}
@@ -641,6 +935,752 @@ class TableScene {
 }
 // Cross-table wallet, deterministic settlement logic and mobile-native UI.
 const $=id=>document.getElementById(id),ALL=['bj','roulette','sic','bac'],KEY='velvet-room-free-chips-v1';
+const salonStrings = {
+  "menu": ["Main menu","Menu utama","主菜单","主選單"],
+  "chips": ["Virtual chips","Cip maya","虚拟筹码","虛擬籌碼"],
+  "play": ["Play","Main","开始游戏","開始遊戲"],
+  "settings": ["Settings","Tetapan","设置","設定"],
+  "tutorial": ["Tutorial","Panduan permainan","游戏教程","遊戲教學"],
+  "help": ["Help","Bantuan","帮助","說明"],
+  "choose": ["Choose your table","Pilih meja permainan","选择游戏桌","選擇遊戲桌"],
+  "floor": ["The gaming floor","Ruang permainan","游戏大厅","遊戲大廳"],
+  "virtual": ["Free virtual chips · Progress saved on this browser","Cip maya percuma · Kemajuan disimpan dalam pelayar ini","免费虚拟筹码 · 进度保存在此浏览器","免費虛擬籌碼 · 進度儲存在此瀏覽器"],
+  "close": ["Close","Tutup","关闭","關閉"],
+  "language": ["Language","Bahasa","语言","語言"],
+  "sound": ["Sound effects","Kesan bunyi","音效","音效"],
+  "graphics": ["Graphics","Grafik","画质","畫質"],
+  "standard": ["Standard","Standard","标准","標準"],
+  "performance": ["Performance","Prestasi","性能优先","效能優先"],
+  "graphicsNote": ["Performance mode lowers the 3D resolution and turns off shadows.","Mod prestasi mengurangkan resolusi 3D dan mematikan bayang-bayang.","性能模式降低 3D 分辨率并关闭阴影。","效能模式降低 3D 解析度並關閉陰影。"],
+  "table": ["Table","Meja","游戏桌","遊戲桌"],
+  "tip": ["For the full rules and payouts, open Rules & chip returns at the table.","Untuk peraturan penuh dan bayaran, buka Peraturan dan bayaran cip di meja.","在游戏桌打开「规则与筹码返还」可查看完整规则和赔率。","在遊戲桌開啟「規則與籌碼返還」可查看完整規則和賠率。"],
+  "enter": ["Enter table","Masuk ke meja","进入游戏桌","進入遊戲桌"],
+  "lobby": ["Lobby","Lobi","大厅","大廳"],
+  "reset": ["Reset progress","Tetapkan semula kemajuan","重置进度","重設進度"],
+  "resetWarning": ["This clears your saved bets, hands, and history and restores 10,000 virtual chips on this browser.","Ini memadamkan taruhan, kad dan sejarah yang disimpan, serta memulihkan 10,000 cip maya dalam pelayar ini.","这将清除保存在此浏览器中的投注、牌局和历史记录，并恢复 10,000 枚虚拟筹码。","這會清除此瀏覽器中儲存的下注、牌局和歷史紀錄，並恢復 10,000 枚虛擬籌碼。"],
+  "cancel": ["Cancel","Batal","取消","取消"],
+  "bjDesc": ["The classic game of 21","Permainan klasik 21","经典二十一点","經典二十一點"],
+  "rouletteDesc": ["A single-zero wheel","Roda dengan satu sifar","单零轮盘","單零輪盤"],
+  "sicDesc": ["Three dice, one roll","Tiga dadu, satu balingan","一次掷出三颗骰子","一次擲出三顆骰子"],
+  "bacDesc": ["Player, banker, or tie","Pemain, jurubank atau seri","闲家、庄家或和局","閒家、莊家或和局"],
+  "bj1": ["Select a chip, place the main bet, then choose Deal.","Pilih cip, letakkan taruhan utama, kemudian pilih Agih kad.","选择筹码，下注后点击「发牌」。","選擇籌碼，下注後點選「發牌」。"],
+  "bj2": ["Aim for a higher total than the dealer without going over 21. Aces count as 1 or 11.","Cuba dapatkan jumlah lebih tinggi daripada pengagih tanpa melebihi 21. As bernilai 1 atau 11.","目标是在不超过 21 点的前提下击败庄家。A 可算作 1 点或 11 点。","目標是在不超過 21 點的前提下擊敗莊家。A 可算作 1 點或 11 點。"],
+  "bj3": ["Choose Hit for another card or Stand to keep your hand. Double and Split appear when allowed.","Pilih Ambil kad atau Berhenti. Pilihan Gandakan dan Pisah tersedia apabila dibenarkan.","点击「要牌」再拿一张，或点击「停牌」保留当前点数。符合条件时可加倍或分牌。","點選「要牌」再拿一張，或點選「停牌」保留目前點數。符合條件時可加倍或分牌。"],
+  "roulette1": ["Select a chip, then choose a number from 0 to 36 or an outside bet such as Red.","Pilih cip, kemudian pilih nombor 0 hingga 36 atau taruhan luar seperti Merah.","选择筹码后，投注 0 至 36 的号码，或选择「红色」等外部投注。","選擇籌碼後，下注 0 至 36 的號碼，或選擇「紅色」等外圍下注。"],
+  "roulette2": ["For grouped numbers, select Split, Street, Corner, or Six-line before choosing a cell.","Untuk beberapa nombor, pilih Pisah, Baris, Sudut atau Dua baris sebelum memilih petak.","若要组合号码，请先选择分注、街注、角注或六线注，再选择格子。","若要組合號碼，請先選擇分注、街注、角注或六線注，再選擇格子。"],
+  "roulette3": ["Choose Spin wheel. If the ball lands on a result covered by your bet, it pays out.","Pilih Putar roda. Anda menang jika bola berhenti pada hasil yang diliputi taruhan anda.","点击「转动轮盘」。球停在投注覆盖的结果上时即可获胜。","點選「轉動輪盤」。球停在下注涵蓋的結果上時即可獲勝。"],
+  "sic1": ["Select a chip and choose Small (4–10), Big (11–17), or another dice bet.","Pilih cip dan pilih Kecil (4–10), Besar (11–17), atau taruhan dadu lain.","选择筹码，然后投注小（4–10）、大（11–17）或其他骰子结果。","選擇籌碼，然後下注小（4–10）、大（11–17）或其他骰子結果。"],
+  "sic2": ["Choose Shake dice. Three dice are rolled and the board checks their totals and combinations.","Pilih Goncang dadu. Tiga dadu dibaling dan jumlah serta gabungannya diperiksa.","点击「摇骰」。游戏会掷出三颗骰子并检查总点数和组合。","點選「搖骰」。遊戲會擲出三顆骰子並檢查總點數和組合。"],
+  "sic3": ["Three matching dice count as a triple. Triples lose Small, Big, Odd, and Even bets.","Tiga dadu sepadan ialah tiga serupa. Hasil ini menyebabkan taruhan Kecil, Besar, Ganjil dan Genap kalah.","三颗骰子点数相同即为围骰，投注大小或单双均输。","三顆骰子點數相同即為圍骰，下注大小或單雙均輸。"],
+  "bac1": ["Select a chip and bet on Player, Banker, or Tie.","Pilih cip dan bertaruh pada Pemain, Jurubank atau Seri.","选择筹码并投注闲家、庄家或和局。","選擇籌碼並下注閒家、莊家或和局。"],
+  "bac2": ["Choose Deal cards. Both hands draw automatically. The last digit of each total is its score.","Pilih Agih kad. Kedua-dua tangan mengambil kad secara automatik. Digit terakhir jumlah setiap tangan ialah skornya.","点击「发牌」。双方自动补牌，点数只取总和的个位数。","點選「發牌」。雙方自動補牌，點數只取總和的個位數。"],
+  "bac3": ["The higher score wins. On a tie, Player and Banker bets are returned.","Skor lebih tinggi menang. Jika seri, taruhan Pemain dan Jurubank dipulangkan.","点数较高的一方获胜。若打和，闲家注和庄家注退回。","點數較高的一方獲勝。若打和，閒家注和莊家注退回。"],
+  "controls": ["Table controls","Kawalan meja","游戏桌操作","遊戲桌操作"],
+  "controlsText": ["Tap a chip and then a bet, or drag a chip onto the board. Drag the 3D view to orbit and pinch to zoom. On a keyboard, 1–6 select a chip, Enter starts a round, and H, S, D, P are Blackjack actions.","Ketik cip dan petak taruhan, atau seret cip ke papan. Seret paparan 3D untuk memutar dan cubit untuk zum. Pada papan kekunci, 1–6 memilih cip, Enter memulakan pusingan, dan H, S, D, P ialah tindakan Blackjack.","点选筹码后点击投注格，也可把筹码拖到桌面。拖动 3D 画面可旋转视角，双指捏合可缩放。键盘 1–6 选择筹码，Enter 开始一局，H、S、D、P 对应二十一点操作。","點選籌碼後點擊下注格，也可把籌碼拖到桌面。拖動 3D 畫面可旋轉視角，雙指捏合可縮放。鍵盤 1–6 選擇籌碼，Enter 開始一局，H、S、D、P 對應二十一點操作。"],
+  "navigation": ["Moving around","Navigasi","游戏导航","遊戲導覽"],
+  "navigationText": ["Choose Play to open the lobby. The Lobby button at a table takes you back to all four tables. The main menu is one step back from the lobby.","Pilih Main untuk membuka lobi. Butang Lobi di meja membawa anda kembali ke empat pilihan meja. Menu utama boleh dicapai dari lobi.","选择「开始游戏」进入大厅。在游戏桌点击「大厅」可返回四桌选择页，再从大厅返回主菜单。","選擇「開始遊戲」進入大廳。在遊戲桌點選「大廳」可返回四桌選擇頁，再從大廳返回主選單。"],
+  "progress": ["Saved progress","Kemajuan tersimpan","保存的进度","儲存的進度"],
+  "progressText": ["Your balance, placed bets, and round history are saved in this browser. Reset progress clears them and starts a fresh game.","Baki, taruhan dan sejarah pusingan disimpan dalam pelayar ini. Tetapkan semula kemajuan untuk memadamkannya dan memulakan permainan baharu.","余额、已下注的筹码和对局记录保存在此浏览器。重置进度可清除这些数据并重新开始。","餘額、已下注的籌碼和對局紀錄儲存在此瀏覽器。重設進度可清除這些資料並重新開始。"],
+  "chipsText": ["Chips are free and have no cash value. When your wallet is empty and no chips are on any table, open Wallet & history to claim a free refill.","Cip adalah percuma dan tiada nilai tunai. Apabila dompet kosong dan tiada cip di mana-mana meja, buka Dompet dan sejarah untuk mengisi semula secara percuma.","筹码免费且没有现金价值。余额为零且所有桌上均无投注时，可打开「钱包与历史」免费补充筹码。","籌碼免費且沒有現金價值。餘額為零且所有桌上均無下注時，可開啟「錢包與歷史」免費補充籌碼。"],
+  "resetDone": ["Progress reset. Your balance is now 10,000 virtual chips.","Kemajuan ditetapkan semula. Baki anda kini 10,000 cip maya.","进度已重置，当前余额为 10,000 枚虚拟筹码。","進度已重設，目前餘額為 10,000 枚虛擬籌碼。"]
+};
+const tableStrings = {
+  "Blackjack": ["Blackjack","二十一点","二十一點"],
+  "Roulette": ["Rolet","轮盘","輪盤"],
+  "Sic Bo": ["Sic Bo","骰宝","骰寶"],
+  "Baccarat": ["Baccarat","百家乐","百家樂"],
+  "VIRTUAL CASINO-STYLE GAME": ["PERMAINAN KASINO MAYA","虚拟桌上游戏","虛擬桌上遊戲"],
+  "VIRTUAL BALANCE": ["BAKI MAYA","虚拟余额","虛擬餘額"],
+  "Open virtual wallet and statistics": ["Buka dompet maya dan statistik","打开虚拟钱包和统计","開啟虛擬錢包和統計"],
+  "Wallet and statistics": ["Dompet dan statistik","钱包和统计","錢包和統計"],
+  "Fullscreen": ["Skrin penuh","全屏","全螢幕"],
+  "Play-money simulation only": ["Simulasi dengan cip maya","仅限虚拟筹码模拟","僅限虛擬籌碼模擬"],
+  "Free virtual chips · No purchases, deposits, withdrawals or real-world prizes. Chips have no cash value.": ["Cip maya percuma · Tiada pembelian, deposit, pengeluaran atau hadiah sebenar. Cip tiada nilai tunai.","免费虚拟筹码 · 无购买、存款、提款或真实奖品。筹码没有现金价值。","免費虛擬籌碼 · 無購買、存款、提款或真實獎品。籌碼沒有現金價值。"],
+  "Choose a table": ["Pilih meja","选择游戏桌","選擇遊戲桌"],
+  "6-DECK": ["6 DEK","6 副牌","6 副牌"],
+  "SINGLE ZERO": ["SATU SIFAR","单零","單零"],
+  "3 DICE": ["3 DADU","3 颗骰子","3 顆骰子"],
+  "Casino table": ["Meja kasino","游戏桌","遊戲桌"],
+  "Interactive 3D casino table": ["Meja kasino 3D interaktif","可交互的 3D 游戏桌","互動式 3D 遊戲桌"],
+  "Your dealer": ["Pengagih anda","您的荷官","您的荷官"],
+  "Choose your dealer": ["Pilih pengagih anda","选择荷官","選擇荷官"],
+  "Female dealer, Rogue": ["Pengagih wanita, Rogue","女荷官 Rogue","女荷官 Rogue"],
+  "Male dealer, Gambit": ["Pengagih lelaki, Gambit","男荷官 Gambit","男荷官 Gambit"],
+  "Your dealer is arriving…": ["Pengagih anda sedang tiba…","荷官正在入场…","荷官正在入場…"],
+  "Welcome to the table.": ["Selamat datang ke meja.","欢迎入座。","歡迎入座。"],
+  "The dealer could not be loaded.": ["Pengagih tidak dapat dimuatkan.","无法加载荷官。","無法載入荷官。"],
+  "Camera views": ["Sudut kamera","视角","視角"],
+  "TABLE": ["MEJA","全桌","全桌"],
+  "CLOSE": ["DEKAT","近景","近景"],
+  "FOCUS": ["FOKUS","聚焦","聚焦"],
+  "DEALER": ["PENGAGIH","荷官","荷官"],
+  "Close-up of your dealer": ["Paparan dekat pengagih","荷官特写","荷官特寫"],
+  "Drag to orbit · pinch to zoom": ["Seret untuk putar · cubit untuk zum","拖动旋转 · 双指缩放","拖動旋轉 · 雙指縮放"],
+  "3D unavailable": ["3D tidak tersedia","3D 不可用","3D 無法使用"],
+  "3D table": ["Meja 3D","3D 游戏桌","3D 遊戲桌"],
+  "Loading the Three.js casino scene…": ["Memuatkan suasana kasino Three.js…","正在加载 Three.js 游戏场景…","正在載入 Three.js 遊戲場景…"],
+  "3D could not load. You can still play in the betting panel.": ["3D tidak dapat dimuatkan. Anda masih boleh bermain dalam panel taruhan.","无法加载 3D，仍可在投注面板游玩。","無法載入 3D，仍可在下注面板遊玩。"],
+  "Betting board": ["Papan taruhan","投注面板","下注面板"],
+  "Show table rules": ["Papar peraturan meja","显示游戏桌规则","顯示遊戲桌規則"],
+  "Table rules": ["Peraturan meja","游戏桌规则","遊戲桌規則"],
+  "Rules & chip returns": ["Peraturan dan bayaran cip","规则与筹码返还","規則與籌碼返還"],
+  "Virtual chips and game controls": ["Cip maya dan kawalan permainan","虚拟筹码和游戏操作","虛擬籌碼和遊戲操作"],
+  "TABLE STAKE": ["TARUHAN MEJA","本桌投注","本桌下注"],
+  "↖ Drag chips onto a bet": ["↖ Seret cip ke petak taruhan","↖ 把筹码拖到投注格","↖ 把籌碼拖到下注格"],
+  "Draggable chip denominations": ["Nilai cip yang boleh diseret","可拖动的筹码面额","可拖動的籌碼面額"],
+  "All remaining chips": ["Semua cip yang tinggal","所有剩余筹码","所有剩餘籌碼"],
+  "ALL": ["SEMUA","全部","全部"],
+  "Undo": ["Buat asal","撤销","復原"],
+  "Clear": ["Kosongkan","清除","清除"],
+  "Repeat": ["Ulang","重复","重複"],
+  "Double": ["Gandakan","加倍","加倍"],
+  "Split": ["Pisah","分牌","分牌"],
+  "FREE VIRTUAL CHIPS ONLY": ["CIP MAYA PERCUMA SAHAJA","仅使用免费虚拟筹码","僅使用免費虛擬籌碼"],
+  "NO REAL MONEY OR PRIZES": ["TIADA WANG ATAU HADIAH SEBENAR","无现金或奖品","無現金或獎品"],
+  "PROGRESS SAVED LOCALLY": ["KEMAJUAN DISIMPAN SETEMPAT","进度保存在本机","進度儲存在本機"],
+  "Wallet & history": ["Dompet dan sejarah","钱包与历史","錢包與歷史"],
+  "Close statistics": ["Tutup statistik","关闭统计","關閉統計"],
+  "Refill 10,000 virtual chips": ["Isi semula 10,000 cip maya","补充 10,000 枚虚拟筹码","補充 10,000 枚虛擬籌碼"],
+  "Chip history": ["Sejarah cip","筹码记录","籌碼紀錄"],
+  "Net change": ["Perubahan bersih","净变化","淨變動"],
+  "Keep playing": ["Terus bermain","继续游戏","繼續遊戲"],
+  "Six-deck shoe · Dealer stands on soft 17": ["Kasut 6 dek · Pengagih berhenti pada 17 lembut","6 副牌 · 庄家软 17 停牌","6 副牌 · 莊家軟 17 停牌"],
+  "Blackjack 3:2": ["Blackjack 3:2","二十一点 3:2","二十一點 3:2"],
+  "DEAL": ["AGIH KAD","发牌","發牌"],
+  "European wheel · 37 pockets · Single zero": ["Roda Eropah · 37 petak · Satu sifar","欧洲轮盘 · 37 格 · 单零","歐洲輪盤 · 37 格 · 單零"],
+  "Straight up 35:1": ["Nombor tunggal 35:1","直注 35:1","直注 35:1"],
+  "SPIN WHEEL": ["PUTAR RODA","转动轮盘","轉動輪盤"],
+  "Three dice · Independent rolls": ["Tiga dadu · Balingan bebas","三颗骰子 · 独立掷骰","三顆骰子 · 獨立擲骰"],
+  "Specific triple 150:1": ["Tiga serupa tertentu 150:1","指定围骰 150:1","指定圍骰 150:1"],
+  "SHAKE DICE": ["GONCANG DADU","摇骰","搖骰"],
+  "Punto Banco · Eight-deck shoe · Automatic draws": ["Punto Banco · Kasut 8 dek · Ambilan kad automatik","Punto Banco · 8 副牌 · 自动补牌","Punto Banco · 8 副牌 · 自動補牌"],
+  "Banker 5% commission": ["Komisen jurubank 5%","庄家抽佣 5%","莊家抽佣 5%"],
+  "DEAL CARDS": ["AGIH KAD","发牌","發牌"],
+  "Your hand": ["Kad anda","您的手牌","您的手牌"],
+  "Resolving round": ["Menyelesaikan pusingan","正在结算","正在結算"],
+  "Place bets": ["Letak taruhan","投注","下注"],
+  "Bets closed": ["Taruhan ditutup","投注已关闭","下注已關閉"],
+  "Insurance decision": ["Keputusan insurans","选择是否购买保险","選擇是否購買保險"],
+  "Hand in progress": ["Tangan sedang dimainkan","牌局进行中","牌局進行中"],
+  "Bets open": ["Taruhan dibuka","可投注","可下注"],
+  "Wheel is spinning.": ["Roda sedang berputar.","轮盘正在转动。","輪盤正在轉動。"],
+  "Dice are rolling.": ["Dadu sedang bergolek.","骰子正在滚动。","骰子正在滾動。"],
+  "Dealing the cards.": ["Kad sedang diagihkan.","正在发牌。","正在發牌。"],
+  "Insurance decision.": ["Buat keputusan insurans.","请选择是否购买保险。","請選擇是否購買保險。"],
+  "Your turn.": ["Giliran anda.","轮到您了。","輪到您了。"],
+  "Place virtual chips": ["Letak cip maya","放置虚拟筹码","放置虛擬籌碼"],
+  "Drag a chip to the felt or a betting cell.": ["Seret cip ke meja atau petak taruhan.","把筹码拖到桌面或投注格。","把籌碼拖到桌面或下注格。"],
+  "Drag a chip onto the felt or a betting cell.": ["Seret cip ke meja atau petak taruhan.","把筹码拖到桌面或投注格。","把籌碼拖到桌面或下注格。"],
+  "LAST ROUND": ["PUSINGAN TERAKHIR","上一局","上一局"],
+  "NET RESULT": ["HASIL BERSIH","净结果","淨結果"],
+  "PLEASE WAIT": ["SILA TUNGGU","请稍候","請稍候"],
+  "The animation is playing; results are being resolved.": ["Animasi sedang dimainkan dan keputusan sedang dikira.","动画播放中，正在结算。","動畫播放中，正在結算。"],
+  "INSURE": ["AMBIL INSURANS","购买保险","購買保險"],
+  "NO INSURANCE": ["TANPA INSURANS","不买保险","不買保險"],
+  "The dealer will check for blackjack.": ["Pengagih akan menyemak blackjack.","庄家将检查是否有二十一点。","莊家將檢查是否有二十一點。"],
+  "HIT": ["AMBIL KAD","要牌","要牌"],
+  "STAND": ["BERHENTI","停牌","停牌"],
+  "DOUBLE": ["GANDAKAN","加倍","加倍"],
+  "SPLIT": ["PISAH","分牌","分牌"],
+  "Check your bets before starting.": ["Semak taruhan anda sebelum bermula.","开始前请检查投注。","開始前請檢查下注。"],
+  "No available chips. Clear bets or open your wallet to refill.": ["Tiada cip tersedia. Kosongkan taruhan atau buka dompet untuk mengisi semula.","没有可用筹码。请清除投注或打开钱包补充。","沒有可用籌碼。請清除下注或開啟錢包補充。"],
+  "Wheel spinning…": ["Roda sedang berputar…","轮盘转动中…","輪盤轉動中…"],
+  "Dice tumbling…": ["Dadu sedang bergolek…","掷骰中…","擲骰中…"],
+  "Dealing cards…": ["Kad sedang diagihkan…","正在发牌…","正在發牌…"],
+  "Virtual round in progress.": ["Pusingan maya sedang berlangsung.","虚拟对局正在进行。","虛擬對局正在進行。"],
+  "Insurance offered": ["Insurans ditawarkan","可购买保险","可購買保險"],
+  "Your decision": ["Keputusan anda","请选择操作","請選擇操作"],
+  "Take insurance or continue.": ["Ambil insurans atau teruskan.","购买保险或继续。","購買保險或繼續。"],
+  "Hit, stand, double or split as permitted.": ["Ambil kad, berhenti, gandakan atau pisah jika dibenarkan.","按可用选项要牌、停牌、加倍或分牌。","按可用選項要牌、停牌、加倍或分牌。"],
+  "Main bet": ["Taruhan utama","主注","主注"],
+  "3:2 natural blackjack": ["Blackjack semula jadi 3:2","天然二十一点 3:2","天然二十一點 3:2"],
+  "PLACE BET": ["LETAK TARUHAN","下注","下注"],
+  "Blackjack pays 3 : 2": ["Blackjack bayar 3 : 2","二十一点支付 3 : 2","二十一點支付 3 : 2"],
+  "YOUR HAND": ["KAD ANDA","您的手牌","您的手牌"],
+  "Cards appear here after the deal.": ["Kad muncul di sini selepas diagihkan.","发牌后，牌会显示在这里。","發牌後，牌會顯示在這裡。"],
+  "Inside bets": ["Taruhan dalam","内部投注","內圍下注"],
+  "Select a bet type": ["Pilih jenis taruhan","选择投注类型","選擇下注類型"],
+  "Straight": ["Nombor tunggal","直注","直注"],
+  "Street": ["Baris","街注","街注"],
+  "Corner": ["Sudut","角注","角注"],
+  "Six-line": ["Dua baris","六线注","六線注"],
+  "Tap first number, then an adjacent number (17:1).": ["Ketik nombor pertama, kemudian nombor bersebelahan (17:1).","先选一个号码，再选相邻号码（17:1）。","先選一個號碼，再選相鄰號碼（17:1）。"],
+  "Tap diagonal corners of a 2×2 block (8:1).": ["Ketik sudut bertentangan dalam blok 2×2 (8:1).","选择 2×2 方格的两个对角（8:1）。","選擇 2×2 方格的兩個對角（8:1）。"],
+  "Tap any number in a three-number street (11:1).": ["Ketik mana-mana nombor dalam baris tiga nombor (11:1).","选择一行三个号码中的任意一个（11:1）。","選擇一列三個號碼中的任意一個（11:1）。"],
+  "Tap any number in the first of two adjacent streets (5:1).": ["Ketik mana-mana nombor dalam baris pertama daripada dua baris bersebelahan (5:1).","选择相邻两行中第一行的任意号码（5:1）。","選擇相鄰兩列中第一列的任意號碼（5:1）。"],
+  "Tap a number or drop a chip on it (35:1).": ["Ketik nombor atau lepaskan cip padanya (35:1).","点击号码或将筹码拖到该号码上（35:1）。","點選號碼或將籌碼拖到該號碼上（35:1）。"],
+  "First four": ["Empat pertama","首四注","首四注"],
+  "Outside bets": ["Taruhan luar","外部投注","外圍下注"],
+  "1st 12": ["12 pertama","第一个 12","第一個 12"],
+  "2nd 12": ["12 kedua","第二个 12","第二個 12"],
+  "3rd 12": ["12 ketiga","第三个 12","第三個 12"],
+  "1st dozen": ["12 pertama","第一个 12","第一個 12"],
+  "2nd dozen": ["12 kedua","第二个 12","第二個 12"],
+  "3rd dozen": ["12 ketiga","第三个 12","第三個 12"],
+  "Column 1": ["Lajur 1","第 1 列","第 1 欄"],
+  "Column 2": ["Lajur 2","第 2 列","第 2 欄"],
+  "Column 3": ["Lajur 3","第 3 列","第 3 欄"],
+  "Red": ["Merah","红色","紅色"],
+  "Black": ["Hitam","黑色","黑色"],
+  "Green": ["Hijau","绿色","綠色"],
+  "Odd": ["Ganjil","单","單"],
+  "Even": ["Genap","双","雙"],
+  "Main bets": ["Taruhan utama","主注","主注"],
+  "Triples excluded": ["Tiga serupa dikecualikan","不含围骰","不含圍骰"],
+  "Small 4–10": ["Kecil 4–10","小 4–10","小 4–10"],
+  "Big 11–17": ["Besar 11–17","大 11–17","大 11–17"],
+  "Small": ["Kecil","小","小"],
+  "Big": ["Besar","大","大"],
+  "Triples": ["Tiga serupa","围骰","圍骰"],
+  "All three dice match": ["Ketiga-tiga dadu sepadan","三颗骰子点数相同","三顆骰子點數相同"],
+  "Any triple": ["Mana-mana tiga serupa","全围","全圍"],
+  "Triple": ["Tiga serupa","围骰","圍骰"],
+  "Doubles": ["Dua serupa","对子","對子"],
+  "At least two matching": ["Sekurang-kurangnya dua sepadan","至少两颗骰子点数相同","至少兩顆骰子點數相同"],
+  "Exact total": ["Jumlah tepat","指定总点数","指定總點數"],
+  "Sum of all three dice": ["Jumlah ketiga-tiga dadu","三颗骰子总点数","三顆骰子總點數"],
+  "Single number": ["Nombor tunggal","单骰号码","單骰號碼"],
+  "Pays 1× / 2× / 3×": ["Bayaran 1× / 2× / 3×","支付 1× / 2× / 3×","支付 1× / 2× / 3×"],
+  "Player / Banker push on tie": ["Taruhan Pemain atau Jurubank dipulangkan jika seri","和局退还闲家及庄家注","和局退還閒家及莊家注"],
+  "Player": ["Pemain","闲家","閒家"],
+  "Tie": ["Seri","和局","和局"],
+  "Banker": ["Jurubank","庄家","莊家"],
+  "Pair side bets": ["Taruhan sampingan pasangan","对子边注","對子邊注"],
+  "First two card ranks": ["Nilai dua kad pertama","首两张牌的牌面","首兩張牌的牌面"],
+  "Player pair": ["Pasangan Pemain","闲对","閒對"],
+  "Banker pair": ["Pasangan Jurubank","庄对","莊對"],
+  "Recent hands": ["Tangan terkini","近期牌局","近期牌局"],
+  "Recent pockets": ["Petak terkini","近期号码","近期號碼"],
+  "Newest first": ["Terbaharu dahulu","最新在前","最新在前"],
+  "No spins yet.": ["Belum ada putaran.","暂无轮盘结果。","暫無輪盤結果。"],
+  "No rolls yet.": ["Belum ada balingan.","暂无掷骰结果。","暫無擲骰結果。"],
+  "No completed hands yet.": ["Belum ada tangan yang selesai.","暂无已完成的牌局。","暫無已完成的牌局。"],
+  "Recent dice totals": ["Jumlah dadu terkini","近期骰子总点数","近期骰子總點數"],
+  "Bead plate": ["Carta manik","珠盘路","珠盤路"],
+  "Big road": ["Carta jalan besar","大路","大路"],
+  "Red Banker · Blue Player · Green ties": ["Merah Jurubank · Biru Pemain · Hijau Seri","红色庄家 · 蓝色闲家 · 绿色和局","紅色莊家 · 藍色閒家 · 綠色和局"],
+  "W / L / P": ["M / K / S","胜 / 负 / 和","勝 / 負 / 和"],
+  "You Win": ["Anda menang","您赢了","您贏了"],
+  "You Lose": ["Anda kalah","您输了","您輸了"],
+  "Push": ["Seri","和局退注","和局退注"],
+  "Your stake comes back": ["Taruhan anda dipulangkan","投注筹码已退回","下注籌碼已退回"],
+  "Available chips": ["Cip tersedia","可用筹码","可用籌碼"],
+  "Rounds": ["Pusingan","局数","局數"],
+  "Win rate": ["Kadar kemenangan","胜率","勝率"],
+  "Biggest net win": ["Kemenangan bersih terbesar","最高净赢筹码","最高淨贏籌碼"],
+  "Total staked": ["Jumlah taruhan","总投注","總下注"],
+  "W / L / Push": ["Menang / Kalah / Seri","胜 / 负 / 和","勝 / 負 / 和"],
+  "No rounds played.": ["Belum ada pusingan dimainkan.","暂无对局。","暫無對局。"],
+  "Your balance is empty. Claim a free refill.": ["Baki anda kosong. Tuntut isian semula percuma.","余额为零，可免费补充筹码。","餘額為零，可免費補充籌碼。"],
+  "Refills are available when the wallet is empty and no chips are committed to any table.": ["Isian semula tersedia apabila dompet kosong dan tiada cip digunakan di mana-mana meja.","余额为零且所有桌上均无投注时可补充筹码。","餘額為零且所有桌上均無下注時可補充籌碼。"],
+  "Mute sound effects": ["Senyapkan kesan bunyi","关闭音效","關閉音效"],
+  "Unmute sound effects": ["Hidupkan kesan bunyi","开启音效","開啟音效"],
+  "Mute": ["Senyap","静音","靜音"],
+  "Unmute": ["Hidupkan bunyi","取消静音","取消靜音"],
+  "Not enough virtual chips.": ["Cip maya tidak mencukupi.","虚拟筹码不足。","虛擬籌碼不足。"],
+  "Not enough available chips.": ["Cip yang tersedia tidak mencukupi.","可用筹码不足。","可用籌碼不足。"],
+  "No available virtual chips. Check your wallet.": ["Tiada cip maya tersedia. Semak dompet anda.","没有可用筹码，请查看钱包。","沒有可用籌碼，請查看錢包。"],
+  "Play a round first.": ["Main satu pusingan dahulu.","请先玩一局。","請先玩一局。"],
+  "Place a bet first.": ["Letak taruhan dahulu.","请先下注。","請先下注。"],
+  "Use the dedicated zero trios below.": ["Gunakan petak tiga nombor sifar di bawah.","请使用下方的零三数投注。","請使用下方的零三數下注。"],
+  "Choose a number from 1–36.": ["Pilih nombor 1–36.","请选择 1–36 的号码。","請選擇 1–36 的號碼。"],
+  "Choose two neighboring numbers.": ["Pilih dua nombor bersebelahan.","请选择两个相邻号码。","請選擇兩個相鄰號碼。"],
+  "Use the dedicated first-four bet below.": ["Gunakan taruhan empat pertama di bawah.","请使用下方的首四注。","請使用下方的首四注。"],
+  "Choose diagonal corners of a 2×2 block.": ["Pilih sudut bertentangan dalam blok 2×2.","请选择 2×2 方格的两个对角。","請選擇 2×2 方格的兩個對角。"],
+  "Wait for the current round animation to finish.": ["Tunggu animasi pusingan semasa selesai.","请等本局动画结束。","請等本局動畫結束。"],
+  "Not enough chips for insurance.": ["Cip tidak mencukupi untuk insurans.","筹码不足，无法购买保险。","籌碼不足，無法購買保險。"],
+  "Fullscreen is unavailable in this browser.": ["Skrin penuh tidak tersedia dalam pelayar ini.","此浏览器不支持全屏。","此瀏覽器不支援全螢幕。"],
+  "10,000 free virtual chips added.": ["10,000 cip maya percuma ditambah.","已添加 10,000 枚免费虚拟筹码。","已新增 10,000 枚免費虛擬籌碼。"],
+  "Free refill": ["Isian semula percuma","免费补充","免費補充"],
+  "Virtual chips — no cash value": ["Cip maya tanpa nilai tunai","虚拟筹码无现金价值","虛擬籌碼無現金價值"],
+  "All payouts refer to virtual-chip profit; a winning or pushed stake is also returned. No chip has cash value.": ["Semua bayaran ialah keuntungan cip maya. Taruhan yang menang atau seri turut dipulangkan. Cip tiada nilai tunai.","所有赔率均指虚拟筹码利润。获胜或和局的本金也会退回。筹码没有现金价值。","所有賠率均指虛擬籌碼利潤。獲勝或和局的本金也會退回。籌碼沒有現金價值。"],
+  "Keyboard: 1–6 choose a chip; Enter starts a round; in blackjack H = hit, S = stand, D = double, P = split.": ["Papan kekunci: 1–6 memilih cip, Enter memulakan pusingan. Dalam Blackjack, H = ambil, S = berhenti, D = gandakan, P = pisah.","键盘：1–6 选择筹码，Enter 开始一局。二十一点中 H 要牌、S 停牌、D 加倍、P 分牌。","鍵盤：1–6 選擇籌碼，Enter 開始一局。二十一點中 H 要牌、S 停牌、D 加倍、P 分牌。"],
+  "Toggle fullscreen": ["Togol skrin penuh","切换全屏","切換全螢幕"],
+  "Chips are imaginary and cannot be exchanged for anything of value. All results are randomly generated; past results do not predict future outcomes.": ["Cip adalah rekaan dan tidak boleh ditukar dengan apa-apa yang bernilai. Semua keputusan dijana secara rawak. Keputusan terdahulu tidak meramalkan keputusan akan datang.","筹码为虚拟物品，不能兑换任何有价值的物品。所有结果均随机生成，历史结果无法预测未来。","籌碼為虛擬物品，不能兌換任何有價值的物品。所有結果皆隨機產生，歷史結果無法預測未來。"],
+  "Bust": ["Melebihi 21","爆牌","爆牌"],
+  "Win": ["Menang","获胜","獲勝"],
+  "Lose": ["Kalah","失败","失敗"],
+  "Your turn": ["Giliran anda","轮到您","輪到您"],
+  "Standing": ["Berhenti","已停牌","已停牌"],
+  "Drop the chip on a betting cell or the marked felt.": ["Lepaskan cip pada petak taruhan atau kawasan meja bertanda.","请把筹码放到投注格或桌面的标记区域。","請把籌碼放到下注格或桌面的標記區域。"],
+  "Split bet": ["Taruhan pisah","分注","分注"],
+  "Soft": ["Lembut","软牌","軟牌"],
+  "blackjack": ["Blackjack","二十一点","二十一點"],
+  "roulette": ["Rolet","轮盘","輪盤"],
+  "sic bo": ["Sic Bo","骰宝","骰寶"],
+  "baccarat": ["Baccarat","百家乐","百家樂"],
+  "virtual casino-style game": ["PERMAINAN KASINO MAYA","虚拟桌上游戏","虛擬桌上遊戲"],
+  "virtual balance": ["BAKI MAYA","虚拟余额","虛擬餘額"],
+  "open virtual wallet and statistics": ["Buka dompet maya dan statistik","打开虚拟钱包和统计","開啟虛擬錢包和統計"],
+  "wallet and statistics": ["Dompet dan statistik","钱包和统计","錢包和統計"],
+  "fullscreen": ["Skrin penuh","全屏","全螢幕"],
+  "play-money simulation only": ["Simulasi dengan cip maya","仅限虚拟筹码模拟","僅限虛擬籌碼模擬"],
+  "free virtual chips · no purchases, deposits, withdrawals or real-world prizes. chips have no cash value.": ["Cip maya percuma · Tiada pembelian, deposit, pengeluaran atau hadiah sebenar. Cip tiada nilai tunai.","免费虚拟筹码 · 无购买、存款、提款或真实奖品。筹码没有现金价值。","免費虛擬籌碼 · 無購買、存款、提款或真實獎品。籌碼沒有現金價值。"],
+  "choose a table": ["Pilih meja","选择游戏桌","選擇遊戲桌"],
+  "6-deck": ["6 DEK","6 副牌","6 副牌"],
+  "single zero": ["SATU SIFAR","单零","單零"],
+  "3 dice": ["3 DADU","3 颗骰子","3 顆骰子"],
+  "casino table": ["Meja kasino","游戏桌","遊戲桌"],
+  "interactive 3d casino table": ["Meja kasino 3D interaktif","可交互的 3D 游戏桌","互動式 3D 遊戲桌"],
+  "your dealer": ["Pengagih anda","您的荷官","您的荷官"],
+  "choose your dealer": ["Pilih pengagih anda","选择荷官","選擇荷官"],
+  "female dealer, rogue": ["Pengagih wanita, Rogue","女荷官 Rogue","女荷官 Rogue"],
+  "male dealer, gambit": ["Pengagih lelaki, Gambit","男荷官 Gambit","男荷官 Gambit"],
+  "your dealer is arriving…": ["Pengagih anda sedang tiba…","荷官正在入场…","荷官正在入場…"],
+  "welcome to the table.": ["Selamat datang ke meja.","欢迎入座。","歡迎入座。"],
+  "the dealer could not be loaded.": ["Pengagih tidak dapat dimuatkan.","无法加载荷官。","無法載入荷官。"],
+  "camera views": ["Sudut kamera","视角","視角"],
+  "table": ["MEJA","全桌","全桌"],
+  "close": ["DEKAT","近景","近景"],
+  "focus": ["FOKUS","聚焦","聚焦"],
+  "dealer": ["PENGAGIH","荷官","荷官"],
+  "close-up of your dealer": ["Paparan dekat pengagih","荷官特写","荷官特寫"],
+  "drag to orbit · pinch to zoom": ["Seret untuk putar · cubit untuk zum","拖动旋转 · 双指缩放","拖動旋轉 · 雙指縮放"],
+  "3d unavailable": ["3D tidak tersedia","3D 不可用","3D 無法使用"],
+  "3d table": ["Meja 3D","3D 游戏桌","3D 遊戲桌"],
+  "loading the three.js casino scene…": ["Memuatkan suasana kasino Three.js…","正在加载 Three.js 游戏场景…","正在載入 Three.js 遊戲場景…"],
+  "3d could not load. you can still play in the betting panel.": ["3D tidak dapat dimuatkan. Anda masih boleh bermain dalam panel taruhan.","无法加载 3D，仍可在投注面板游玩。","無法載入 3D，仍可在下注面板遊玩。"],
+  "betting board": ["Papan taruhan","投注面板","下注面板"],
+  "show table rules": ["Papar peraturan meja","显示游戏桌规则","顯示遊戲桌規則"],
+  "table rules": ["Peraturan meja","游戏桌规则","遊戲桌規則"],
+  "rules & chip returns": ["Peraturan dan bayaran cip","规则与筹码返还","規則與籌碼返還"],
+  "virtual chips and game controls": ["Cip maya dan kawalan permainan","虚拟筹码和游戏操作","虛擬籌碼和遊戲操作"],
+  "table stake": ["TARUHAN MEJA","本桌投注","本桌下注"],
+  "↖ drag chips onto a bet": ["↖ Seret cip ke petak taruhan","↖ 把筹码拖到投注格","↖ 把籌碼拖到下注格"],
+  "draggable chip denominations": ["Nilai cip yang boleh diseret","可拖动的筹码面额","可拖動的籌碼面額"],
+  "all remaining chips": ["Semua cip yang tinggal","所有剩余筹码","所有剩餘籌碼"],
+  "all": ["SEMUA","全部","全部"],
+  "undo": ["Buat asal","撤销","復原"],
+  "clear": ["Kosongkan","清除","清除"],
+  "repeat": ["Ulang","重复","重複"],
+  "double": ["Gandakan","加倍","加倍"],
+  "split": ["Pisah","分牌","分牌"],
+  "free virtual chips only": ["CIP MAYA PERCUMA SAHAJA","仅使用免费虚拟筹码","僅使用免費虛擬籌碼"],
+  "no real money or prizes": ["TIADA WANG ATAU HADIAH SEBENAR","无现金或奖品","無現金或獎品"],
+  "progress saved locally": ["KEMAJUAN DISIMPAN SETEMPAT","进度保存在本机","進度儲存在本機"],
+  "wallet & history": ["Dompet dan sejarah","钱包与历史","錢包與歷史"],
+  "close statistics": ["Tutup statistik","关闭统计","關閉統計"],
+  "refill 10,000 virtual chips": ["Isi semula 10,000 cip maya","补充 10,000 枚虚拟筹码","補充 10,000 枚虛擬籌碼"],
+  "chip history": ["Sejarah cip","筹码记录","籌碼紀錄"],
+  "net change": ["Perubahan bersih","净变化","淨變動"],
+  "keep playing": ["Terus bermain","继续游戏","繼續遊戲"],
+  "six-deck shoe · dealer stands on soft 17": ["Kasut 6 dek · Pengagih berhenti pada 17 lembut","6 副牌 · 庄家软 17 停牌","6 副牌 · 莊家軟 17 停牌"],
+  "blackjack 3:2": ["Blackjack 3:2","二十一点 3:2","二十一點 3:2"],
+  "deal": ["AGIH KAD","发牌","發牌"],
+  "european wheel · 37 pockets · single zero": ["Roda Eropah · 37 petak · Satu sifar","欧洲轮盘 · 37 格 · 单零","歐洲輪盤 · 37 格 · 單零"],
+  "straight up 35:1": ["Nombor tunggal 35:1","直注 35:1","直注 35:1"],
+  "spin wheel": ["PUTAR RODA","转动轮盘","轉動輪盤"],
+  "three dice · independent rolls": ["Tiga dadu · Balingan bebas","三颗骰子 · 独立掷骰","三顆骰子 · 獨立擲骰"],
+  "specific triple 150:1": ["Tiga serupa tertentu 150:1","指定围骰 150:1","指定圍骰 150:1"],
+  "shake dice": ["GONCANG DADU","摇骰","搖骰"],
+  "punto banco · eight-deck shoe · automatic draws": ["Punto Banco · Kasut 8 dek · Ambilan kad automatik","Punto Banco · 8 副牌 · 自动补牌","Punto Banco · 8 副牌 · 自動補牌"],
+  "banker 5% commission": ["Komisen jurubank 5%","庄家抽佣 5%","莊家抽佣 5%"],
+  "deal cards": ["AGIH KAD","发牌","發牌"],
+  "your hand": ["Kad anda","您的手牌","您的手牌"],
+  "resolving round": ["Menyelesaikan pusingan","正在结算","正在結算"],
+  "place bets": ["Letak taruhan","投注","下注"],
+  "bets closed": ["Taruhan ditutup","投注已关闭","下注已關閉"],
+  "insurance decision": ["Keputusan insurans","选择是否购买保险","選擇是否購買保險"],
+  "hand in progress": ["Tangan sedang dimainkan","牌局进行中","牌局進行中"],
+  "bets open": ["Taruhan dibuka","可投注","可下注"],
+  "wheel is spinning.": ["Roda sedang berputar.","轮盘正在转动。","輪盤正在轉動。"],
+  "dice are rolling.": ["Dadu sedang bergolek.","骰子正在滚动。","骰子正在滾動。"],
+  "dealing the cards.": ["Kad sedang diagihkan.","正在发牌。","正在發牌。"],
+  "insurance decision.": ["Buat keputusan insurans.","请选择是否购买保险。","請選擇是否購買保險。"],
+  "your turn.": ["Giliran anda.","轮到您了。","輪到您了。"],
+  "place virtual chips": ["Letak cip maya","放置虚拟筹码","放置虛擬籌碼"],
+  "drag a chip to the felt or a betting cell.": ["Seret cip ke meja atau petak taruhan.","把筹码拖到桌面或投注格。","把籌碼拖到桌面或下注格。"],
+  "drag a chip onto the felt or a betting cell.": ["Seret cip ke meja atau petak taruhan.","把筹码拖到桌面或投注格。","把籌碼拖到桌面或下注格。"],
+  "last round": ["PUSINGAN TERAKHIR","上一局","上一局"],
+  "net result": ["HASIL BERSIH","净结果","淨結果"],
+  "please wait": ["SILA TUNGGU","请稍候","請稍候"],
+  "the animation is playing; results are being resolved.": ["Animasi sedang dimainkan dan keputusan sedang dikira.","动画播放中，正在结算。","動畫播放中，正在結算。"],
+  "insure": ["AMBIL INSURANS","购买保险","購買保險"],
+  "no insurance": ["TANPA INSURANS","不买保险","不買保險"],
+  "the dealer will check for blackjack.": ["Pengagih akan menyemak blackjack.","庄家将检查是否有二十一点。","莊家將檢查是否有二十一點。"],
+  "hit": ["AMBIL KAD","要牌","要牌"],
+  "stand": ["BERHENTI","停牌","停牌"],
+  "check your bets before starting.": ["Semak taruhan anda sebelum bermula.","开始前请检查投注。","開始前請檢查下注。"],
+  "no available chips. clear bets or open your wallet to refill.": ["Tiada cip tersedia. Kosongkan taruhan atau buka dompet untuk mengisi semula.","没有可用筹码。请清除投注或打开钱包补充。","沒有可用籌碼。請清除下注或開啟錢包補充。"],
+  "wheel spinning…": ["Roda sedang berputar…","轮盘转动中…","輪盤轉動中…"],
+  "dice tumbling…": ["Dadu sedang bergolek…","掷骰中…","擲骰中…"],
+  "dealing cards…": ["Kad sedang diagihkan…","正在发牌…","正在發牌…"],
+  "virtual round in progress.": ["Pusingan maya sedang berlangsung.","虚拟对局正在进行。","虛擬對局正在進行。"],
+  "insurance offered": ["Insurans ditawarkan","可购买保险","可購買保險"],
+  "your decision": ["Keputusan anda","请选择操作","請選擇操作"],
+  "take insurance or continue.": ["Ambil insurans atau teruskan.","购买保险或继续。","購買保險或繼續。"],
+  "hit, stand, double or split as permitted.": ["Ambil kad, berhenti, gandakan atau pisah jika dibenarkan.","按可用选项要牌、停牌、加倍或分牌。","按可用選項要牌、停牌、加倍或分牌。"],
+  "main bet": ["Taruhan utama","主注","主注"],
+  "place bet": ["LETAK TARUHAN","下注","下注"],
+  "blackjack pays 3 : 2": ["Blackjack bayar 3 : 2","二十一点支付 3 : 2","二十一點支付 3 : 2"],
+  "cards appear here after the deal.": ["Kad muncul di sini selepas diagihkan.","发牌后，牌会显示在这里。","發牌後，牌會顯示在這裡。"],
+  "inside bets": ["Taruhan dalam","内部投注","內圍下注"],
+  "select a bet type": ["Pilih jenis taruhan","选择投注类型","選擇下注類型"],
+  "straight": ["Nombor tunggal","直注","直注"],
+  "street": ["Baris","街注","街注"],
+  "corner": ["Sudut","角注","角注"],
+  "six-line": ["Dua baris","六线注","六線注"],
+  "tap first number, then an adjacent number (17:1).": ["Ketik nombor pertama, kemudian nombor bersebelahan (17:1).","先选一个号码，再选相邻号码（17:1）。","先選一個號碼，再選相鄰號碼（17:1）。"],
+  "tap diagonal corners of a 2×2 block (8:1).": ["Ketik sudut bertentangan dalam blok 2×2 (8:1).","选择 2×2 方格的两个对角（8:1）。","選擇 2×2 方格的兩個對角（8:1）。"],
+  "tap any number in a three-number street (11:1).": ["Ketik mana-mana nombor dalam baris tiga nombor (11:1).","选择一行三个号码中的任意一个（11:1）。","選擇一列三個號碼中的任意一個（11:1）。"],
+  "tap any number in the first of two adjacent streets (5:1).": ["Ketik mana-mana nombor dalam baris pertama daripada dua baris bersebelahan (5:1).","选择相邻两行中第一行的任意号码（5:1）。","選擇相鄰兩列中第一列的任意號碼（5:1）。"],
+  "tap a number or drop a chip on it (35:1).": ["Ketik nombor atau lepaskan cip padanya (35:1).","点击号码或将筹码拖到该号码上（35:1）。","點選號碼或將籌碼拖到該號碼上（35:1）。"],
+  "first four": ["Empat pertama","首四注","首四注"],
+  "outside bets": ["Taruhan luar","外部投注","外圍下注"],
+  "column 1": ["Lajur 1","第 1 列","第 1 欄"],
+  "column 2": ["Lajur 2","第 2 列","第 2 欄"],
+  "column 3": ["Lajur 3","第 3 列","第 3 欄"],
+  "red": ["Merah","红色","紅色"],
+  "black": ["Hitam","黑色","黑色"],
+  "green": ["Hijau","绿色","綠色"],
+  "odd": ["Ganjil","单","單"],
+  "even": ["Genap","双","雙"],
+  "main bets": ["Taruhan utama","主注","主注"],
+  "triples excluded": ["Tiga serupa dikecualikan","不含围骰","不含圍骰"],
+  "small 4–10": ["Kecil 4–10","小 4–10","小 4–10"],
+  "big 11–17": ["Besar 11–17","大 11–17","大 11–17"],
+  "small": ["Kecil","小","小"],
+  "big": ["Besar","大","大"],
+  "triples": ["Tiga serupa","围骰","圍骰"],
+  "all three dice match": ["Ketiga-tiga dadu sepadan","三颗骰子点数相同","三顆骰子點數相同"],
+  "any triple": ["Mana-mana tiga serupa","全围","全圍"],
+  "triple": ["Tiga serupa","围骰","圍骰"],
+  "doubles": ["Dua serupa","对子","對子"],
+  "at least two matching": ["Sekurang-kurangnya dua sepadan","至少两颗骰子点数相同","至少兩顆骰子點數相同"],
+  "exact total": ["Jumlah tepat","指定总点数","指定總點數"],
+  "sum of all three dice": ["Jumlah ketiga-tiga dadu","三颗骰子总点数","三顆骰子總點數"],
+  "single number": ["Nombor tunggal","单骰号码","單骰號碼"],
+  "pays 1× / 2× / 3×": ["Bayaran 1× / 2× / 3×","支付 1× / 2× / 3×","支付 1× / 2× / 3×"],
+  "player / banker push on tie": ["Taruhan Pemain atau Jurubank dipulangkan jika seri","和局退还闲家及庄家注","和局退還閒家及莊家注"],
+  "player": ["Pemain","闲家","閒家"],
+  "tie": ["Seri","和局","和局"],
+  "banker": ["Jurubank","庄家","莊家"],
+  "pair side bets": ["Taruhan sampingan pasangan","对子边注","對子邊注"],
+  "first two card ranks": ["Nilai dua kad pertama","首两张牌的牌面","首兩張牌的牌面"],
+  "player pair": ["Pasangan Pemain","闲对","閒對"],
+  "banker pair": ["Pasangan Jurubank","庄对","莊對"],
+  "recent hands": ["Tangan terkini","近期牌局","近期牌局"],
+  "recent pockets": ["Petak terkini","近期号码","近期號碼"],
+  "newest first": ["Terbaharu dahulu","最新在前","最新在前"],
+  "no spins yet.": ["Belum ada putaran.","暂无轮盘结果。","暫無輪盤結果。"],
+  "no rolls yet.": ["Belum ada balingan.","暂无掷骰结果。","暫無擲骰結果。"],
+  "no completed hands yet.": ["Belum ada tangan yang selesai.","暂无已完成的牌局。","暫無已完成的牌局。"],
+  "recent dice totals": ["Jumlah dadu terkini","近期骰子总点数","近期骰子總點數"],
+  "bead plate": ["Carta manik","珠盘路","珠盤路"],
+  "big road": ["Carta jalan besar","大路","大路"],
+  "red banker · blue player · green ties": ["Merah Jurubank · Biru Pemain · Hijau Seri","红色庄家 · 蓝色闲家 · 绿色和局","紅色莊家 · 藍色閒家 · 綠色和局"],
+  "w / l / p": ["M / K / S","胜 / 负 / 和","勝 / 負 / 和"],
+  "you win": ["Anda menang","您赢了","您贏了"],
+  "you lose": ["Anda kalah","您输了","您輸了"],
+  "push": ["Seri","和局退注","和局退注"],
+  "your stake comes back": ["Taruhan anda dipulangkan","投注筹码已退回","下注籌碼已退回"],
+  "available chips": ["Cip tersedia","可用筹码","可用籌碼"],
+  "rounds": ["Pusingan","局数","局數"],
+  "win rate": ["Kadar kemenangan","胜率","勝率"],
+  "biggest net win": ["Kemenangan bersih terbesar","最高净赢筹码","最高淨贏籌碼"],
+  "total staked": ["Jumlah taruhan","总投注","總下注"],
+  "w / l / push": ["Menang / Kalah / Seri","胜 / 负 / 和","勝 / 負 / 和"],
+  "no rounds played.": ["Belum ada pusingan dimainkan.","暂无对局。","暫無對局。"],
+  "your balance is empty. claim a free refill.": ["Baki anda kosong. Tuntut isian semula percuma.","余额为零，可免费补充筹码。","餘額為零，可免費補充籌碼。"],
+  "refills are available when the wallet is empty and no chips are committed to any table.": ["Isian semula tersedia apabila dompet kosong dan tiada cip digunakan di mana-mana meja.","余额为零且所有桌上均无投注时可补充筹码。","餘額為零且所有桌上均無下注時可補充籌碼。"],
+  "mute sound effects": ["Senyapkan kesan bunyi","关闭音效","關閉音效"],
+  "unmute sound effects": ["Hidupkan kesan bunyi","开启音效","開啟音效"],
+  "mute": ["Senyap","静音","靜音"],
+  "unmute": ["Hidupkan bunyi","取消静音","取消靜音"],
+  "not enough virtual chips.": ["Cip maya tidak mencukupi.","虚拟筹码不足。","虛擬籌碼不足。"],
+  "not enough available chips.": ["Cip yang tersedia tidak mencukupi.","可用筹码不足。","可用籌碼不足。"],
+  "no available virtual chips. check your wallet.": ["Tiada cip maya tersedia. Semak dompet anda.","没有可用筹码，请查看钱包。","沒有可用籌碼，請查看錢包。"],
+  "play a round first.": ["Main satu pusingan dahulu.","请先玩一局。","請先玩一局。"],
+  "place a bet first.": ["Letak taruhan dahulu.","请先下注。","請先下注。"],
+  "use the dedicated zero trios below.": ["Gunakan petak tiga nombor sifar di bawah.","请使用下方的零三数投注。","請使用下方的零三數下注。"],
+  "choose a number from 1–36.": ["Pilih nombor 1–36.","请选择 1–36 的号码。","請選擇 1–36 的號碼。"],
+  "choose two neighboring numbers.": ["Pilih dua nombor bersebelahan.","请选择两个相邻号码。","請選擇兩個相鄰號碼。"],
+  "use the dedicated first-four bet below.": ["Gunakan taruhan empat pertama di bawah.","请使用下方的首四注。","請使用下方的首四注。"],
+  "choose diagonal corners of a 2×2 block.": ["Pilih sudut bertentangan dalam blok 2×2.","请选择 2×2 方格的两个对角。","請選擇 2×2 方格的兩個對角。"],
+  "wait for the current round animation to finish.": ["Tunggu animasi pusingan semasa selesai.","请等本局动画结束。","請等本局動畫結束。"],
+  "not enough chips for insurance.": ["Cip tidak mencukupi untuk insurans.","筹码不足，无法购买保险。","籌碼不足，無法購買保險。"],
+  "fullscreen is unavailable in this browser.": ["Skrin penuh tidak tersedia dalam pelayar ini.","此浏览器不支持全屏。","此瀏覽器不支援全螢幕。"],
+  "free refill": ["Isian semula percuma","免费补充","免費補充"],
+  "virtual chips — no cash value": ["Cip maya tanpa nilai tunai","虚拟筹码无现金价值","虛擬籌碼無現金價值"],
+  "all payouts refer to virtual-chip profit; a winning or pushed stake is also returned. no chip has cash value.": ["Semua bayaran ialah keuntungan cip maya. Taruhan yang menang atau seri turut dipulangkan. Cip tiada nilai tunai.","所有赔率均指虚拟筹码利润。获胜或和局的本金也会退回。筹码没有现金价值。","所有賠率均指虛擬籌碼利潤。獲勝或和局的本金也會退回。籌碼沒有現金價值。"],
+  "keyboard: 1–6 choose a chip; enter starts a round; in blackjack h = hit, s = stand, d = double, p = split.": ["Papan kekunci: 1–6 memilih cip, Enter memulakan pusingan. Dalam Blackjack, H = ambil, S = berhenti, D = gandakan, P = pisah.","键盘：1–6 选择筹码，Enter 开始一局。二十一点中 H 要牌、S 停牌、D 加倍、P 分牌。","鍵盤：1–6 選擇籌碼，Enter 開始一局。二十一點中 H 要牌、S 停牌、D 加倍、P 分牌。"],
+  "toggle fullscreen": ["Togol skrin penuh","切换全屏","切換全螢幕"],
+  "chips are imaginary and cannot be exchanged for anything of value. all results are randomly generated; past results do not predict future outcomes.": ["Cip adalah rekaan dan tidak boleh ditukar dengan apa-apa yang bernilai. Semua keputusan dijana secara rawak. Keputusan terdahulu tidak meramalkan keputusan akan datang.","筹码为虚拟物品，不能兑换任何有价值的物品。所有结果均随机生成，历史结果无法预测未来。","籌碼為虛擬物品，不能兌換任何有價值的物品。所有結果皆隨機產生，歷史結果無法預測未來。"],
+  "bust": ["Melebihi 21","爆牌","爆牌"],
+  "win": ["Menang","获胜","獲勝"],
+  "lose": ["Kalah","失败","失敗"],
+  "your turn": ["Giliran anda","轮到您","輪到您"],
+  "standing": ["Berhenti","已停牌","已停牌"],
+  "drop the chip on a betting cell or the marked felt.": ["Lepaskan cip pada petak taruhan atau kawasan meja bertanda.","请把筹码放到投注格或桌面的标记区域。","請把籌碼放到下注格或桌面的標記區域。"],
+  "split bet": ["Taruhan pisah","分注","分注"],
+  "soft": ["Lembut","软牌","軟牌"]
+};
+const ruleStrings = {
+  "bj": ["Enam dek. Pengagih mengambil kad pada 16 atau kurang dan berhenti pada semua 17, termasuk 17 lembut. Blackjack semula jadi membayar 3:2, kemenangan lain 1:1, dan taruhan dipulangkan jika seri. Pengagih menyemak blackjack jika kad terbukanya As atau bernilai 10. Insurans berharga sehingga separuh taruhan asal dan membayar 2:1 jika pengagih mendapat blackjack. Gandaan selepas pisah dibenarkan kecuali bagi As. Kad bernilai sama boleh dipisah sehingga empat tangan. As yang dipisah menerima satu kad setiap tangan. Menyerah tidak dibenarkan.","使用六副牌。庄家 16 点及以下要牌，所有 17 点（包括软 17）停牌。天然二十一点赔付 3:2，其他胜局 1:1，同点退还本金。庄家明牌为 A 或 10 点牌时检查是否有二十一点。保险费最高为原注一半，庄家为二十一点时赔付 2:1。同点值可分牌，最多四手。分牌后可加倍，分 A 除外。分 A 每手只补一张牌。不可投降。","使用六副牌。莊家 16 點及以下要牌，所有 17 點（包括軟 17）停牌。天然二十一點賠付 3:2，其他勝局 1:1，同點退還本金。莊家明牌為 A 或 10 點牌時檢查是否有二十一點。保險費最高為原注一半，莊家為二十一點時賠付 2:1。同點值可分牌，最多四手。分牌後可加倍，分 A 除外。分 A 每手只補一張牌。不可投降。"],
+  "roulette": ["Setiap putaran memilih satu daripada 37 nombor (0–36) secara bebas. Nombor tunggal 35:1, pisah 17:1, baris atau trio 11:1, sudut atau empat pertama 8:1, dan dua baris 5:1. Kumpulan 12 dan lajur membayar 2:1. Merah/hitam, ganjil/genap dan rendah/tinggi membayar 1:1. Sifar mengalahkan semua taruhan luar biasa. Tiada peraturan pemulangan khas untuk sifar. Pilih jenis taruhan dalam, kemudian ketik petak yang diperlukan. Sejarah hanya merekodkan hasil terdahulu.","每次独立转动，从 37 个号码（0–36）中产生一个结果。直注 35:1、分注 17:1、街注或三数注 11:1、角注或首四注 8:1、六线注 5:1。十二数注和列注 2:1，红黑、单双和大小 1:1。开出 0 时普通外部投注均输，无特殊退注规则。先选择内部投注类型，再点击所需格子。历史只记录过去结果。","每次獨立轉動，從 37 個號碼（0–36）中產生一個結果。直注 35:1、分注 17:1、街注或三數注 11:1、角注或首四注 8:1、六線注 5:1。十二數注和列注 2:1，紅黑、單雙和大小 1:1。開出 0 時普通外圍下注均輸，無特殊退注規則。先選擇內圍下注類型，再點選所需格子。歷史只記錄過去結果。"],
+  "sic": ["Kecil (4–10), Besar (11–17), Ganjil dan Genap membayar 1:1 kecuali jika tiga dadu sepadan. Mana-mana tiga serupa membayar 24:1 dan tiga serupa tertentu 150:1. Dua serupa tertentu membayar 8:1 jika sekurang-kurangnya dua dadu sepadan, termasuk tiga serupa. Nombor tunggal membayar 1:1, 2:1 atau 3:1 mengikut bilangan dadu yang sepadan. Bayaran jumlah tepat tertera pada setiap petak.","小（4–10）、大（11–17）、单和双赔付 1:1，开出围骰均输。全围赔付 24:1，指定围骰 150:1。指定对子在至少两颗骰子符合时赔付 8:1，围骰也算。单骰号码按符合的骰子数量支付 1:1、2:1 或 3:1。指定总点数的赔率见各格。","小（4–10）、大（11–17）、單和雙賠付 1:1，開出圍骰均輸。全圍賠付 24:1，指定圍骰 150:1。指定對子在至少兩顆骰子符合時賠付 8:1，圍骰也算。單骰號碼按符合的骰子數量支付 1:1、2:1 或 3:1。指定總點數的賠率見各格。"],
+  "bac": ["Pemain menang 1:1, Jurubank menang 0.95:1 (komisen 5%), dan Seri 8:1. Taruhan utama Pemain dan Jurubank dipulangkan jika seri. Pasangan Pemain atau Jurubank membayar 11:1 jika nilai dua kad pertama sepadan. As bernilai 1, kad muka dan 10 bernilai 0. Skor ialah digit terakhir jumlah. Tangan semula jadi 8–9 berhenti dan Pemain mengambil kad pada 0–5. Jurubank mengikut jadual pengambilan kad ketiga Punto Banco.","闲家胜 1:1，庄家胜 0.95:1（抽佣 5%），和局 8:1。和局退回闲家与庄家主注。闲家或庄家首两张同牌面时，对子赔付 11:1。A 为 1 点，人头牌和 10 为 0 点，分数取总点数的个位数。天然 8 或 9 点停牌，闲家 0–5 点补牌。庄家按 Punto Banco 第三张补牌规则行动。","閒家勝 1:1，莊家勝 0.95:1（抽佣 5%），和局 8:1。和局退回閒家與莊家主注。閒家或莊家首兩張同牌面時，對子賠付 11:1。A 為 1 點，人頭牌和 10 為 0 點，分數取總點數的個位數。天然 8 或 9 點停牌，閒家 0–5 點補牌。莊家按 Punto Banco 第三張補牌規則行動。"]
+};
+const tablePhrases = [
+  ["^Welcome to (.+)\\.$","Selamat datang ke {1}.","欢迎来到{1}桌。","歡迎來到{1}桌。"],
+  ["^Stake (.+) · Returned (.+) chips$","Taruhan {1} · {2} cip dipulangkan","投注 {1} · 返还 {2} 枚筹码","下注 {1} · 返還 {2} 枚籌碼"],
+  ["^Hand (\\d+) of (\\d+) · Choose your action\\.$","Tangan {1} daripada {2} · Pilih tindakan.","第 {1} / {2} 手 · 请选择操作。","第 {1} / {2} 手 · 請選擇操作。"],
+  ["^Hand (\\d+) · (.+)$","Tangan {1} · {2}","第 {1} 手牌 · {2}","第 {1} 手牌 · {2}"],
+  ["^Dealer · (.+)$","Pengagih · {1}","庄家 · {1}","莊家 · {1}"],
+  ["^(Player|Banker) · (\\d+)$","{1} · {2}","{1} · {2}","{1} · {2}"],
+  ["^(.+) chips · (.*)$","{1} cip · {2}","{1} 枚筹码 · {2}","{1} 枚籌碼 · {2}"],
+  ["^(\\d+) chips$","{1} cip","{1} 枚筹码","{1} 枚籌碼"],
+  ["^\\+(.+) chips$","+{1} cip","+{1} 枚筹码","+{1} 枚籌碼"],
+  ["^(.+) chips to the house$","{1} cip kepada pihak meja","输掉 {1} 枚筹码","輸掉 {1} 枚籌碼"],
+  ["^Number (\\d+)$","Nombor {1}","号码 {1}","號碼 {1}"],
+  ["^Remove (.+)$","Alih keluar {1}","移除{1}","移除{1}"],
+  ["^Dealer shows an Ace\\. Insurance stake: (.+) chips, pays 2:1 if the dealer has blackjack\\.$","Pengagih menunjukkan As. Insurans berharga {1} cip dan membayar 2:1 jika pengagih mendapat blackjack.","庄家明牌为 A。保险费 {1} 枚筹码，庄家有二十一点时赔付 2:1。","莊家明牌為 A。保險費 {1} 枚籌碼，莊家有二十一點時賠付 2:1。"],
+  ["^First: (\\d+) · tap an adjacent number\\.$","Pertama: {1} · ketik nombor bersebelahan.","已选 {1} · 请选择相邻号码。","已選 {1} · 請選擇相鄰號碼。"],
+  ["^First: (\\d+) · tap the opposite diagonal\\.$","Pertama: {1} · ketik sudut bertentangan.","已选 {1} · 请选择对角号码。","已選 {1} · 請選擇對角號碼。"],
+  ["^Pocket (\\d+) · (\\w+)$","Petak {1} · {2}","号码 {1} · {2}","號碼 {1} · {2}"],
+  ["^(PLAYER WINS) · (.+)$","PEMAIN MENANG · {2}","闲家胜 · {2}","閒家勝 · {2}"],
+  ["^(BANKER WINS) · (.+)$","JURUBANK MENANG · {2}","庄家胜 · {2}","莊家勝 · {2}"],
+  ["^(TIE) · (.+)$","SERI · {2}","和局 · {2}","和局 · {2}"],
+  ["^(.+)  —  Total (\\d+)(?: · (Triple))?$","{1} — Jumlah {2} {3}","{1} — 总点数 {2} {3}","{1} — 總點數 {2} {3}"],
+  ["^(\\d+) rounds$","{1} pusingan","{1} 局","{1} 局"]
+];
+const localizedTablePhrases = tablePhrases.map(([pattern, ...text]) => [new RegExp(pattern), ...text]);
+
+// Front-of-house navigation and settings live alongside the existing table state.
+const salonLanguages = ['en', 'ms', 'zh-Hans', 'zh-Hant'];
+const salonPreferencesKey = 'velvet-room-salon-v1';
+const salonPreferences = { language: 'en', graphics: 'standard' };
+try {
+  const saved = JSON.parse(localStorage.getItem(salonPreferencesKey) || '{}');
+  if (salonLanguages.includes(saved?.language)) salonPreferences.language = saved.language;
+  if (saved?.graphics === 'performance') salonPreferences.graphics = saved.graphics;
+} catch {}
+
+const salonArt = {
+  bj: '<span class="salon-art salon-cards" aria-hidden="true"><b>A♠</b><b>K♥</b></span>',
+  roulette: '<span class="salon-art salon-wheel" aria-hidden="true"></span>',
+  sic: '<span class="salon-art salon-dice" aria-hidden="true"><b>⚄</b><b>⚂</b><b>⚅</b></span>',
+  bac: '<span class="salon-art salon-cards" aria-hidden="true"><b>9♣</b><b>8♦</b></span>',
+};
+const salonHelpTopics = [
+  ['controls', 'controlsText'], ['navigation', 'navigationText'],
+  ['progress', 'progressText'], ['chips', 'chipsText'],
+];
+const salonDialog = $('salonDialog');
+let salonPanel = '';
+let salonOpener = null;
+
+function salonCopy(key) {
+  return salonStrings[key][salonLanguages.indexOf(salonPreferences.language)];
+}
+
+function tableCopy(text) {
+  if (salonPreferences.language === 'en') return text;
+  const index = salonLanguages.indexOf(salonPreferences.language) - 1;
+  const direct = tableStrings[text]?.[index] ?? tableStrings[text.toLowerCase()]?.[index];
+  if (direct) return direct;
+  for (const [pattern, ...translations] of localizedTablePhrases) {
+    const match = text.match(pattern);
+    if (match) return translations[index].replace(/\{(\d)\}/g, (_, group) =>
+      match[group] ? tableCopy(match[group]) : ''
+    ).trim();
+  }
+  return text;
+}
+
+function localizedRules(config) {
+  const index = salonLanguages.indexOf(salonPreferences.language) - 1;
+  return index < 0 ? config.rules : ruleStrings[game][index];
+}
+
+function saveSalonPreferences() {
+  try { localStorage.setItem(salonPreferencesKey, JSON.stringify(salonPreferences)); } catch {}
+}
+
+function rememberTableLabels(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const originals = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.data.trim()) originals.push([node, 'data', node.data]);
+  }
+  for (const node of [root, ...root.querySelectorAll('[aria-label], [title]')]) {
+    for (const attr of ['aria-label', 'title']) {
+      if (node.hasAttribute(attr)) originals.push([node.getAttributeNode(attr), 'value', node.getAttribute(attr)]);
+    }
+  }
+  return originals;
+}
+
+function translateTableLabels(labels) {
+  for (const [node, property, source] of labels) {
+    const text = source.trim();
+    const result = source.replace(text, () => tableCopy(text));
+    if (node[property] !== result) node[property] = result;
+  }
+}
+
+let salonStaticLabels = [];
+const tableOutputIds = [
+  'sceneTitle', 'sceneInfo', 'tableNote', 'betTitle', 'phase', 'dealerCaption',
+  'chips', 'betArea', 'betList', 'actions', 'message', 'board', 'resultTitle', 'resultDesc', 'delta',
+];
+const statsOutputIds = ['statsGrid', 'ledger', 'refillHint'];
+
+function localizeTableOutput(ids) {
+  if (salonPreferences.language === 'en') return;
+  for (const id of ids) translateTableLabels(rememberTableLabels($(id)));
+}
+
+function renderSalonTutorial() {
+  const table = $('salonTutorialGame').value;
+  $('salonSteps').replaceChildren(...[1, 2, 3].map(step => {
+    const item = document.createElement('li');
+    item.textContent = salonCopy(table + step);
+    return item;
+  }));
+}
+
+function renderSalonLanguage() {
+  document.documentElement.lang = salonPreferences.language;
+  document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = salonCopy(node.dataset.copy); });
+  document.querySelectorAll('[data-label]').forEach(node => { node.setAttribute('aria-label', salonCopy(node.dataset.label)); });
+  translateTableLabels(salonStaticLabels);
+  const table = $('salonTutorialGame').value || ALL[0];
+  $('salonTables').innerHTML = ALL.map(key =>
+    '<button type="button" class="salon-card" data-salon-table="' + key + '"><span class="salon-card-inner">' +
+    salonArt[key] + '<strong>' + safeText(tableCopy(GAMES[key].name)) + '</strong><small>' +
+    safeText(salonCopy(key + 'Desc')) + '</small><span class="salon-enter">' + safeText(salonCopy('enter')) +
+    ' →</span></span></button>'
+  ).join('');
+  $('salonTutorialGame').replaceChildren(...ALL.map(key => new Option(tableCopy(GAMES[key].name), key)));
+  $('salonTutorialGame').value = table;
+  renderSalonTutorial();
+  $('salonHelp').innerHTML = salonHelpTopics.map(([title, body]) =>
+    '<h3>' + safeText(salonCopy(title)) + '</h3><p>' + safeText(salonCopy(body)) + '</p>'
+  ).join('');
+  if (salonPanel) $('salonDialogTitle').textContent = salonCopy(salonPanel);
+  $('salonBalance').textContent = fmt(state.wallet);
+  updateMute();
+  render();
+}
+
+function showSalonPanel(panel, focusId) {
+  salonPanel = panel;
+  $('salonDialogTitle').textContent = salonCopy(panel);
+  salonDialog.querySelectorAll('[data-pane]').forEach(node => { node.hidden = node.dataset.pane !== panel; });
+  if (!salonDialog.open) salonDialog.showModal();
+  if (focusId) $(focusId).focus();
+}
+
+function setSalonScreen(screen, table) {
+  if (busy) return;
+  if (salonDialog.open) {
+    salonOpener = null;
+    salonDialog.close();
+  }
+  hideOutcome();
+  $('statsModal').hidden = true;
+  $('toast').hidden = true;
+  document.body.dataset.screen = screen;
+  $('salon').hidden = screen === 'table';
+  $('salonMenu').hidden = screen !== 'menu';
+  $('salonLobby').hidden = screen !== 'lobby';
+  $('salonBack').hidden = screen !== 'lobby';
+  $('salonWallet').hidden = screen !== 'lobby';
+
+  if (screen === 'table') {
+    activateGame(table);
+    scene3d?.resize();
+    if (!velvet3DLoad) {
+      $('fallback').hidden = false;
+      $('fallback').querySelector('h2').textContent = tableCopy('3D table');
+      $('fallbackText').textContent = tableCopy('Loading the Three.js casino scene…');
+    }
+    loadVelvet3D();
+    $('sceneTitle').focus({ preventScroll: true });
+    return;
+  }
+  $('salonBalance').textContent = fmt(state.wallet);
+  $('salon').scrollTop = 0;
+  $(screen === 'menu' ? 'menuTitle' : 'lobbyTitle').focus({ preventScroll: true });
+}
+
+function resetSalonGame() {
+  if (busy) return;
+  state = { ...fresh(), muted: audioMuted };
+  game = state.game;
+  insidePick = null;
+  insideMode = 'straight';
+  displayLast = null;
+  bacVis = [];
+  for (const key of ALL) undoHistory[key] = [];
+  scene3d?.setTable(game);
+  $('boardScroll').scrollTop = 0;
+  $('ruleDetails').open = false;
+  hideOutcome();
+  save();
+  render();
+  showSalonPanel('help', 'salonResetOpen');
+  salonDialog.close();
+  toast(salonCopy('resetDone'));
+}
+
+function initSalon() {
+  salonStaticLabels = ['.top', '.virtual-notice', '#nav', '.scene-bottom', '.dealer-hud',
+    '#gameLayout', '#dock', '.footer', '#statsModal', '#outcomeBtn'
+  ].flatMap(selector => rememberTableLabels(document.querySelector(selector)));
+  renderSalonLanguage();
+  $('salonLanguage').value = salonPreferences.language;
+  $('salonGraphics').value = salonPreferences.graphics;
+  $('salonSound').checked = !audioMuted;
+  $('salonLanguage').addEventListener('change', event => {
+    if (!salonLanguages.includes(event.target.value)) return;
+    salonPreferences.language = event.target.value;
+    saveSalonPreferences();
+    renderSalonLanguage();
+  });
+  $('salonGraphics').addEventListener('change', event => {
+    salonPreferences.graphics = event.target.value === 'performance' ? 'performance' : 'standard';
+    saveSalonPreferences();
+    scene3d?.applyGraphics();
+  });
+  $('salonSound').addEventListener('change', event => setAudioMuted(!event.target.checked));
+  $('salonPlay').onclick = () => setSalonScreen('lobby');
+  $('salonBack').onclick = () => setSalonScreen('menu');
+  $('salonFromTable').onclick = () => setSalonScreen('lobby');
+  $('salonTables').addEventListener('click', event => {
+    const card = event.target.closest('[data-salon-table]');
+    if (card) setSalonScreen('table', card.dataset.salonTable);
+  });
+  document.querySelectorAll('[data-panel]').forEach(button => {
+    button.onclick = () => {
+      salonOpener = button;
+      showSalonPanel(button.dataset.panel);
+    };
+  });
+  $('salonTutorialGame').addEventListener('change', renderSalonTutorial);
+  $('salonPractice').onclick = () => setSalonScreen('table', $('salonTutorialGame').value);
+  $('salonResetOpen').onclick = () => showSalonPanel('reset', 'salonResetCancel');
+  $('salonResetCancel').onclick = () => showSalonPanel('help', 'salonResetOpen');
+  $('salonReset').onclick = resetSalonGame;
+  salonDialog.addEventListener('close', () => {
+    salonPanel = '';
+    salonOpener?.focus();
+    salonOpener = null;
+  });
+}
+
+let velvet3DLoad;
+function loadVelvet3D() {
+  velvet3DLoad ??= Promise.all([import('three'), import('three/addons/controls/OrbitControls.js')])
+    .then(([three, controls]) => window.start3D(three, controls.OrbitControls))
+    .catch(error => {
+      console.warn('Three.js CDN unavailable', error);
+      window.show3DFallback();
+    });
+}
+
 const GAMES={
  bj:{name:'Blackjack',info:'Six-deck shoe · Dealer stands on soft 17',note:'Blackjack 3:2',action:'DEAL',rules:'Six decks. Dealer draws through 16 and stands on all 17s, including soft 17. An original natural blackjack pays 3:2; other wins 1:1; equal totals push. Dealer peeks with Ace or ten-value upcard. Insurance costs up to half the original stake and pays 2:1 if the dealer has blackjack. Double after split allowed (except split aces). Split equal-value cards, up to four hands. Split aces receive one card each. No surrender.'},
  roulette:{name:'Roulette',info:'European wheel · 37 pockets · Single zero',note:'Straight up 35:1',action:'SPIN WHEEL',rules:'Each spin independently selects one of 37 numbers (0–36). Straight 35:1, split 17:1, street/trio 11:1, corner/first four 8:1, six-line 5:1. Dozens and columns 2:1; red/black, odd/even and low/high 1:1. Zero loses all ordinary outside bets. No special zero-return rules. Select an inside bet type, then tap the required cells. History is descriptive, not predictive.'},
@@ -657,7 +1697,7 @@ function sum(b){return money(Object.values(b||{}).reduce((a,v)=>a+v,0))}
 const liveBJ=()=>state.bj&&!state.bj.done;
 const committed=()=>ALL.reduce((s,g)=>s+sum(state.bets[g]),0)+(liveBJ()?state.bj.hands.reduce((s,h)=>s+h.bet,0)+state.bj.insurance:0);
 function canRefill(){return state.wallet===0&&committed()===0&&!busy}
-function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2300)}
+function toast(msg){$('toast').textContent=tableCopy(msg);$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2300)}
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function waitForDealer(fallbackMs,maxMs=2400){
  let rig=scene3d?.dealerRig;if(!rig)return pause(fallbackMs);let start=performance.now();await pause(Math.min(180,fallbackMs));
@@ -695,10 +1735,12 @@ function announceResult(r){if(!r)return;displayLast=r;scene3d?.dealerRig?.gestur
 let outcomeTimers=[];
 function showOutcome(net){
  const el=$('outcome');outcomeTimers.forEach(clearTimeout);
+ if (document.body.dataset.screen !== 'table') return;
  outcomeTimers=[setTimeout(()=>{
   el.className='outcome '+(net>0?'won':net<0?'lost':'even');
   $('outcomeTitle').textContent=net>0?'You Win':net<0?'You Lose':'Push';
   $('outcomeSub').textContent=net>0?'+'+net.toLocaleString()+' chips':net<0?Math.abs(net).toLocaleString()+' chips to the house':'Your stake comes back';
+   localizeTableOutput(['outcomeTitle', 'outcomeSub']);
   el.hidden=false;$('outcomeBtn').focus({preventScroll:true});
   outcomeTimers.push(setTimeout(hideOutcome,4500));
  },650)];
@@ -712,7 +1754,7 @@ async function chooseDealer(key){
  if(busy&&scene3d?.dealerRig?.rig)return;
  dealerChoice=key;try{localStorage.setItem(DEALER_KEY,key)}catch{}
  $('dealerName').textContent=DEALERS[key];document.querySelectorAll('[data-dealer]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dealer===key)));
- const rig=scene3d?.dealerRig;if(!rig)return;const say=text=>$('dealerCaption').textContent=text;say('Your dealer is arriving…');
+ const rig=scene3d?.dealerRig;if(!rig)return;const say=text=>$('dealerCaption').textContent=tableCopy(text);say('Your dealer is arriving…');
  try{await rig.setDealer(key);if(dealerChoice===key)say('Welcome to the table.')}catch(err){console.error('Dealer failed to load',err);say('The dealer could not be loaded.')}
 }
 document.querySelectorAll('[data-dealer]').forEach(b=>b.onclick=()=>chooseDealer(b.dataset.dealer));
@@ -748,7 +1790,7 @@ const grid=(html,cl='')=>'<div class="betgrid '+cl+'">'+html+'</div>';
 function miniCard(c,hidden=false){return '<span class="mini-card '+(hidden?'back':/[♥♦]/.test(c.suit)?'redtext':'')+'">'+(hidden?'◆':safeText(c.rank+c.suit))+'</span>'}
 function bjUI(){let b=state.bj,s='';if(b&&b.dealer.length){let visible=b.revealed?b.dealer:b.dealer.slice(0,1),total=handValue(visible);s+='<div class="hand-title">Dealer · '+total.total+(b.revealed?'':' + ?')+(total.soft?' soft':'')+'</div><div class="hand-summary">'+b.dealer.map((c,i)=>miniCard(c,i===1&&!b.revealed)).join('')+'</div>';b.hands.forEach((h,i)=>{let t=handValue(h.cards),selected=!b.done&&b.phase==='player'&&b.active===i;s+='<div class="hand-title">Hand '+(i+1)+' · '+t.total+(t.soft?' soft':'')+'</div><div class="hand-summary">'+h.cards.map(c=>miniCard(c)).join('')+'<span class="handbadge '+(selected?'activehand':'')+'">'+fmt(h.bet)+' chips · '+(t.bust?'Bust':b.done?(h.returned>h.bet?'Win':h.returned===h.bet?'Push':'Lose'):selected?'Your turn':h.done?'Standing':'')+'</span></div>'})}
  if(editable())s+=section('Main bet','3:2 natural blackjack')+'<div class="betgrid" style="grid-template-columns:1fr">'+betButton('main','PLACE BET','Blackjack pays 3 : 2','big')+'</div>';else if(b?.phase==='insurance')s+='<p class="muted">Dealer shows an Ace. Insurance stake: '+fmt(b.hands[0].bet/2)+' chips, pays 2:1 if the dealer has blackjack.</p>';if(!b)s+='<div class="bj-preview"><div><b>DEALER</b><span class="empty-card">♠</span><span class="empty-card">♦</span></div><div><b>YOUR HAND</b><span class="empty-card">♣</span><span class="empty-card">♥</span></div><small>Cards appear here after the deal.</small></div>';return s}
-function rouletteUI(){let s=section('Inside bets','Select a bet type')+'<div class="mode-row">'+[['straight','Straight'],['split','Split'],['street','Street'],['corner','Corner'],['six','Six-line']].map(([id,name])=>'<button data-mode="'+id+'" class="'+(insideMode===id?'active':'')+'" '+(!editable()?'disabled':'')+'>'+name+'</button>').join('')+'</div>';
+function rouletteUI(){let s=section('Inside bets','Select a bet type')+'<div class="mode-row">'+[['straight','Straight'],['split','Split'],['street','Street'],['corner','Corner'],['six','Six-line']].map(([id,name])=>'<button data-mode="'+id+'" class="'+(insideMode===id?'active':'')+'" '+(!editable()?'disabled':'')+'>'+safeText(id==='split'&&salonPreferences.language!=='en'?tableCopy('Split bet'):name)+'</button>').join('')+'</div>';
  s+='<div class="numbergrid">'+numberButton(0);for(let r=2;r>=0;r--)for(let c=0;c<12;c++)s+=numberButton(c*3+r+1);s+='</div>';
  s+='<p class="muted">'+(insideMode==='split'?(insidePick===null?'Tap first number, then an adjacent number (17:1).':'First: '+insidePick+' · tap an adjacent number.'):insideMode==='corner'?(insidePick===null?'Tap diagonal corners of a 2×2 block (8:1).':'First: '+insidePick+' · tap the opposite diagonal.'):insideMode==='street'?'Tap any number in a three-number street (11:1).':insideMode==='six'?'Tap any number in the first of two adjacent streets (5:1).':'Tap a number or drop a chip on it (35:1).')+'</p>';
  s+=grid(betButton(nkey([0,1,2]),'0–1–2','11:1')+betButton(nkey([0,2,3]),'0–2–3','11:1')+betButton(nkey([0,1,2,3]),'First four','8:1'));
@@ -762,11 +1804,14 @@ function btn(id,txt,enabled=true,cls=''){return '<button data-action="'+id+'" cl
 let animatedBets=null,maskedWallet=null;
 function render(){
  const cfg=GAMES[game],b=state.bj,stageActive=game==='bj'&&liveBJ(),phase=stageActive?b.phase:busy?'animation':'open',can=editable();
- $('wallet').textContent=fmt(maskedWallet??state.wallet);$('stake').textContent=fmt(animatedBets?sum(animatedBets):currentStake());$('sceneTitle').textContent=cfg.name;$('sceneInfo').textContent=cfg.info;$('tableNote').textContent=cfg.note;$('betTitle').textContent=stageActive?'Your hand':busy?'Resolving round':'Place bets';$('phase').textContent=busy?'Bets closed':stageActive?(phase==='insurance'?'Insurance decision':'Hand in progress'):'Bets open';$('rules').innerHTML='<p>'+cfg.rules+'</p><p>All payouts refer to virtual-chip profit; a winning or pushed stake is also returned. No chip has cash value.</p><p>Keyboard: 1–6 choose a chip; Enter starts a round; in blackjack H = hit, S = stand, D = double, P = split.</p>';
+ $('wallet').textContent=fmt(maskedWallet??state.wallet);$('stake').textContent=fmt(animatedBets?sum(animatedBets):currentStake());$('sceneTitle').textContent=cfg.name;$('sceneInfo').textContent=cfg.info;$('tableNote').textContent=cfg.note;$('betTitle').textContent=stageActive?'Your hand':busy?'Resolving round':'Place bets';$('phase').textContent=busy?'Bets closed':stageActive?(phase==='insurance'?'Insurance decision':'Hand in progress'):'Bets open';$('rules').innerHTML='<p>'+safeText(localizedRules(cfg))+'</p><p>'+
+  safeText(tableCopy('All payouts refer to virtual-chip profit; a winning or pushed stake is also returned. No chip has cash value.'))+
+  '</p><p>'+safeText(tableCopy('Keyboard: 1–6 choose a chip; Enter starts a round; in blackjack H = hit, S = stand, D = double, P = split.'))+'</p>';
  document.querySelectorAll('[data-game]').forEach(e=>{e.classList.toggle('active',e.dataset.game===game);e.setAttribute('aria-pressed',e.dataset.game===game);e.disabled=busy});
  $('dock').classList.toggle('active-hand',stageActive);
  $('scene').classList.toggle('resolving',busy);
  $('walletButton').disabled=busy;
+ $('salonFromTable').disabled=busy;
  $('dealerCaption').textContent=busy?(game==='roulette'?'Wheel is spinning.':game==='sic'?'Dice are rolling.':'Dealing the cards.'):(stageActive?(phase==='insurance'?'Insurance decision.':'Your turn.'):'Welcome to '+cfg.name+'.');
  
  $('chips').innerHTML=[...DENOMS,'all'].map((v,i)=>{let colors=DENOM_COLORS[Math.min(i,5)];return '<button style="--chip:'+colors[0]+';--dark:'+colors[1]+'" class="chip '+(state.chip===v?'selected':'')+'" data-chip="'+v+'" aria-label="'+(v==='all'?'All remaining chips':v+' chips')+'" '+(!can?'disabled':'')+'>'+(v==='all'?'ALL':v===1000?'1K':v)+'</button>'}).join('');
@@ -784,10 +1829,11 @@ function render(){
  else{$('resultTitle').textContent='Place virtual chips';$('resultDesc').textContent='Drag a chip onto the felt or a betting cell.'}
  let delta=$('delta');delta.className='delta'+(!busy&&r?(r.net>0?' win':r.net<0?' loss':''):'');delta.innerHTML=!busy&&r?(r.net>0?'+':'')+fmt(r.net)+'<small>NET RESULT</small>':'—<small>LAST ROUND</small>';
  let stacks=animatedBets||state.bets[game];if(game==='bj'&&stageActive)stacks={main:currentStake()};scene3d?.chips(game,stacks);
+ localizeTableOutput(tableOutputIds);
  if(!$('statsModal').hidden)renderStats();
 }
-function renderStats(){let s=state.stats;let items=[['Available chips',state.wallet],['Rounds',s.rounds],['Win rate',s.rounds?(s.wins/s.rounds*100).toFixed(1)+'%':'—'],['Biggest net win',s.biggest],['Total staked',s.wagered],['W / L / Push',s.wins+' / '+s.losses+' / '+s.pushes]];$('statsGrid').innerHTML=items.map(([n,v])=>'<div class="statbox"><small>'+n+'</small><strong>'+((typeof v==='number')?fmt(v):v)+'</strong></div>').join('');$('ledger').innerHTML=state.ledger.map(l=>'<div class="ledger-row"><span>'+safeText(l.name)+'<small>'+safeText(l.desc)+' · '+new Date(l.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small></span><strong class="'+(l.delta>0?'positive':l.delta<0?'negative':'')+'">'+(l.delta>0?'+':'')+fmt(l.delta)+'</strong></div>').join('')||'<p class="muted">No rounds played.</p>';$('refill').disabled=!canRefill();$('refillHint').textContent=canRefill()?'Your balance is empty. Claim a free refill.':'Refills are available when the wallet is empty and no chips are committed to any table.'}
-function updateMute(){$('mute').textContent=audioMuted?'♫̸':'♪';$('mute').setAttribute('aria-label',audioMuted?'Unmute sound effects':'Mute sound effects');$('mute').title=audioMuted?'Unmute':'Mute'}
+function renderStats(){let s=state.stats;let items=[['Available chips',state.wallet],['Rounds',s.rounds],['Win rate',s.rounds?(s.wins/s.rounds*100).toFixed(1)+'%':'—'],['Biggest net win',s.biggest],['Total staked',s.wagered],['W / L / Push',s.wins+' / '+s.losses+' / '+s.pushes]];$('statsGrid').innerHTML=items.map(([n,v])=>'<div class="statbox"><small>'+n+'</small><strong>'+((typeof v==='number')?fmt(v):v)+'</strong></div>').join('');$('ledger').innerHTML=state.ledger.map(l=>'<div class="ledger-row"><span>'+safeText(l.name)+'<small>'+safeText(l.desc)+' · '+new Date(l.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small></span><strong class="'+(l.delta>0?'positive':l.delta<0?'negative':'')+'">'+(l.delta>0?'+':'')+fmt(l.delta)+'</strong></div>').join('')||'<p class="muted">No rounds played.</p>';$('refill').disabled=!canRefill();$('refillHint').textContent=canRefill()?'Your balance is empty. Claim a free refill.':'Refills are available when the wallet is empty and no chips are committed to any table.';localizeTableOutput(statsOutputIds)}
+function updateMute(){$('mute').textContent=audioMuted?'♫̸':'♪';$('mute').setAttribute('aria-label',tableCopy(audioMuted?'Unmute sound effects':'Mute sound effects'));$('mute').title=tableCopy(audioMuted?'Unmute':'Mute')}
 $('nav').addEventListener('click',e=>{let b=e.target.closest('[data-game]');if(b)activateGame(b.dataset.game)});
 // Pointer-based chip dragging; one gesture = one committed bet. Native HTML DnD is
 // intentionally not used because mobile Safari/Android touch does not support it well.
@@ -813,7 +1859,7 @@ function beginChipDrag(e){let b=e.target.closest('[data-chip]');if(!b||!editable
 function moveChipDrag(e){let d=chipDrag;if(!d||d.pointer!==e.pointerId)return;e.preventDefault();d.x=e.clientX;d.y=e.clientY;d.lastMove=performance.now();if(!d.dragging&&Math.hypot(d.x-d.sx,d.y-d.sy)>=7){d.dragging=true;document.body.classList.add('dragging-chip');d.source.classList.add('drag-source');let ghost=d.source.cloneNode(true);ghost.removeAttribute('data-chip');ghost.removeAttribute('aria-label');ghost.removeAttribute('disabled');ghost.setAttribute('aria-hidden','true');ghost.tabIndex=-1;ghost.classList.remove('selected','drag-source');ghost.classList.add('drag-ghost');d.ghost=ghost;document.body.append(ghost);dragRAF=requestAnimationFrame(dragScroll)}
  if(d.dragging)updateChipDrag()
 }
-function endChipDrag(e,cancel=false){let d=chipDrag;if(!d||d.pointer!==e.pointerId)return;let target=!cancel&&d.dragging?chipDropAt(e.clientX,e.clientY):null,wasDragging=d.dragging;lastPointerChipAt=performance.now();chipDrag=null;cancelAnimationFrame(dragRAF);dragRAF=0;d.ghost?.remove();d.source.classList.remove('drag-source');document.body.classList.remove('dragging-chip');clearDropHighlight();$('dragHint').textContent='↖ Drag chips onto a bet';try{if($('chips').hasPointerCapture(e.pointerId))$('chips').releasePointerCapture(e.pointerId)}catch{}
+function endChipDrag(e,cancel=false){let d=chipDrag;if(!d||d.pointer!==e.pointerId)return;let target=!cancel&&d.dragging?chipDropAt(e.clientX,e.clientY):null,wasDragging=d.dragging;lastPointerChipAt=performance.now();chipDrag=null;cancelAnimationFrame(dragRAF);dragRAF=0;d.ghost?.remove();d.source.classList.remove('drag-source');document.body.classList.remove('dragging-chip');clearDropHighlight();$('dragHint').textContent=tableCopy('↖ Drag chips onto a bet');try{if($('chips').hasPointerCapture(e.pointerId))$('chips').releasePointerCapture(e.pointerId)}catch{}
  if(cancel||!editable())return;if(!wasDragging){state.chip=d.value;save();render();sfx('chip');return}
  if(!target){toast('Drop the chip on a betting cell or the marked felt.');return}
  let before=sum(state.bets[game]);state.chip=d.value;save();betTap(target.id);if(sum(state.bets[game])>before){let el=target.el===$('view')?$('scene'):target.id.startsWith('num:')?[...$('betArea').querySelectorAll('[data-number]')].find(x=>x.dataset.number===target.id.slice(4)):[...$('betArea').querySelectorAll('[data-bet]')].find(x=>x.dataset.bet===target.id);el?.classList.add('drop-flash');setTimeout(()=>el?.classList.remove('drop-flash'),400)}else render()
@@ -837,17 +1883,28 @@ $('boardInfo').onclick=()=>{let d=$('ruleDetails');d.open=true;d.scrollIntoView(
 
 $('closeStats').onclick=()=>$('statsModal').hidden=true;$('statsModal').onclick=e=>{if(e.target===$('statsModal'))$('statsModal').hidden=true};
 $('refill').onclick=()=>{if(!canRefill())return;state.wallet=10000;ledger('Free refill','Virtual chips — no cash value',10000);save();render();toast('10,000 free virtual chips added.');sfx('chip')};
-$('mute').onclick=()=>{audioMuted=!audioMuted;state.muted=audioMuted;if(!audioMuted)setupAudio();save();updateMute()};
-window.addEventListener('keydown',e=>{if(e.repeat||/INPUT|BUTTON|SELECT|TEXTAREA/.test(e.target.tagName)||!$('statsModal').hidden&&e.key!=='Escape')return;let k=e.key.toLowerCase();if(k==='escape')$('statsModal').hidden=true;if(/^[1-6]$/.test(k)&&editable()){state.chip=DENOMS[Number(k)-1];save();render()}if(k==='enter'){e.preventDefault();act('play')}if(game==='bj'&&liveBJ()&&state.bj.phase==='player'){let command={h:'hit',s:'stand',d:'double',p:'split'}[k];if(command)bjCommand(command)}});
-window.show3DFallback=function(reason){$('fallback').querySelector('h2').textContent='3D unavailable';$('fallback').hidden=false;$('fallbackText').textContent=reason||'WebGL or the 3D library could not load. You can still play all four tables below.';$('fallback').style.pointerEvents='none'};
+function setAudioMuted(muted) {
+ audioMuted = muted;
+ state.muted = muted;
+ $('salonSound').checked = !muted;
+ if (!muted) setupAudio();
+ save();
+ updateMute();
+}
+$('mute').onclick=()=>setAudioMuted(!audioMuted);
+window.addEventListener('keydown',e=>{if(document.body.dataset.screen!=='table'||e.repeat||/INPUT|BUTTON|SELECT|TEXTAREA/.test(e.target.tagName)||!$('statsModal').hidden&&e.key!=='Escape')return;let k=e.key.toLowerCase();if(k==='escape')$('statsModal').hidden=true;if(/^[1-6]$/.test(k)&&editable()){state.chip=DENOMS[Number(k)-1];save();render()}if(k==='enter'){e.preventDefault();act('play')}if(game==='bj'&&liveBJ()&&state.bj.phase==='player'){let command={h:'hit',s:'stand',d:'double',p:'split'}[k];if(command)bjCommand(command)}});
+window.show3DFallback=function(reason){
+ $('fallback').querySelector('h2').textContent=tableCopy('3D unavailable');
+ $('fallback').hidden=false;
+ $('fallbackText').textContent=salonPreferences.language==='en'&&reason ? reason : tableCopy('3D could not load. You can still play in the betting panel.');
+ $('fallback').style.pointerEvents='none';
+};
 window.start3D=function(THREE,OrbitControls){try{scene3d=new TableScene(THREE,OrbitControls,$('view'),betTap);scene3d.setTable(game);$('fallback').hidden=true;showSceneCards(true);chooseDealer(dealerChoice);if(game==='roulette')scene3d.showWinner(state.last.roulette?.extra?.number);if(game==='sic')scene3d.showDice(state.last.sic?.extra?.dice);render()}catch(error){console.error('3D initialization failed',error);scene3d=null;show3DFallback('Your browser could not initialize WebGL. All four games remain playable in the control panel.')}};
-chooseDealer(dealerChoice);window.show3DFallback('Loading the Three.js casino scene…');$('fallback').querySelector('h2').textContent='3D table';
+initSalon();
+chooseDealer(dealerChoice);
 recoverBJ();displayLast=state.last[game]||null;bacVis=game==='bac'?(state.last.bac?.extra?.sequence||[]):[];updateMute();render();
 // Rules are accessible for local test harnesses without changing the virtual wallet.
 window.velvet={get state(){return easyCopy(state)},get table(){return game},get busy(){return busy},get scene(){return scene3d},rules:{handValue,baccaratDeal,bankerDraw,baccaratProfit,rouletteProfit,sicProfit,betReturn,makeShoe,bjSettlement,bigRoad},get currentStake(){return currentStake()}};
 
-</script>
-<script type="module">
-try {const [THREE,controls]=await Promise.all([import("three"),import("three/addons/controls/OrbitControls.js")]);window.start3D(THREE,controls.OrbitControls)}catch(error){console.warn("Three.js CDN unavailable",error);window.show3DFallback("The Three.js CDN is unavailable. All four games still work below; reconnect to the internet and reload for 3D.")}
 </script>
 </body></html>
